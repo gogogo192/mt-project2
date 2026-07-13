@@ -23,6 +23,18 @@
             --border-color: #E6DFD3;
             --font-serif: 'Noto Serif KR', 'Playfair Display', serif;
             --font-sans: 'Noto Sans KR', sans-serif;
+            --transition-theme: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+        }
+
+        /* 아늑한 밤(다크) 모드 테마 변수 재정의 */
+        body.dark-theme {
+            --bg-warm-cream: #120A05;
+            --bg-card: #1C110A;
+            --text-espresso: #FAF6EE;
+            --text-muted: #A99F98;
+            --accent-forest: #3E8E64;
+            --accent-forest-light: #1A2E24;
+            --border-color: #322015;
         }
 
         /* 영어 모드일 때 타이포그래피 미장센 강화 */
@@ -48,6 +60,7 @@
             line-height: 1.8;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            transition: var(--transition-theme);
         }
 
         /* 공통 스타일 */
@@ -60,6 +73,7 @@
             font-family: var(--font-serif);
             font-weight: 300;
             word-break: keep-all;
+            transition: var(--transition-theme);
         }
 
         .container {
@@ -71,6 +85,7 @@
         section {
             padding: 100px 0;
             position: relative;
+            transition: var(--transition-theme);
         }
 
         header {
@@ -82,7 +97,11 @@
             background-color: rgba(253, 251, 247, 0.9);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease;
+            transition: all 0.3s ease, background-color 0.5s ease, border-color 0.5s ease;
+        }
+
+        body.dark-theme header {
+            background-color: rgba(18, 10, 5, 0.9);
         }
 
         .nav-container {
@@ -191,6 +210,7 @@
             margin-bottom: 40px;
             color: var(--text-espresso);
             word-break: keep-all;
+            transition: var(--transition-theme);
         }
 
         /* 흐르는 질문 연출 */
@@ -205,6 +225,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: var(--transition-theme);
         }
 
         .question-track {
@@ -228,12 +249,11 @@
             text-align: center;
         }
 
-        /* 설명글 가운데 정렬 수정한 부분 */
         .hero-description {
             font-size: 1.1rem;
             color: var(--text-muted);
             max-width: 650px;
-            margin: 0 auto 40px auto; /* 좌우 마진을 auto로 설정하여 박스 자체를 가운데로 정렬 */
+            margin: 0 auto 40px auto;
             line-height: 1.8;
             text-align: center;
         }
@@ -286,6 +306,7 @@
             margin-bottom: 24px;
             color: var(--text-espresso);
             line-height: 1.35;
+            transition: var(--transition-theme);
         }
 
         .section-desc {
@@ -306,7 +327,7 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 40px 30px;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.5s ease, border-color 0.5s ease;
             position: relative;
             overflow: hidden;
             display: flex;
@@ -331,7 +352,7 @@
 
         .room-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(44, 26, 17, 0.05);
+            box-shadow: 0 20px 40px rgba(44, 26, 17, 0.15);
             border-color: var(--accent-forest);
         }
 
@@ -344,6 +365,7 @@
             color: var(--accent-forest);
             margin-bottom: 30px;
             opacity: 0.8;
+            transition: var(--transition-theme);
         }
 
         .room-title {
@@ -351,6 +373,7 @@
             margin-bottom: 16px;
             color: var(--text-espresso);
             line-height: 1.3;
+            transition: var(--transition-theme);
         }
 
         .room-book-info {
@@ -364,6 +387,7 @@
             display: inline-block;
             margin-bottom: 20px;
             width: fit-content;
+            transition: var(--transition-theme);
         }
 
         .room-quote {
@@ -387,7 +411,7 @@
             gap: 8px;
             cursor: pointer;
             padding: 0;
-            transition: gap 0.2s ease, color 0.2s ease;
+            transition: gap 0.2s ease, color 0.5s ease;
         }
 
         .room-card:hover .room-btn {
@@ -416,7 +440,7 @@
             font-size: 0.95rem;
             color: var(--text-muted);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s ease, background-color 0.5s ease;
         }
 
         .garden-tab-btn:hover {
@@ -546,12 +570,14 @@
             font-size: 0.85rem;
             color: var(--accent-forest);
             letter-spacing: 0.05em;
+            transition: var(--transition-theme);
         }
 
         .book-main-title {
             font-size: 2rem;
             line-height: 1.3;
             color: var(--text-espresso);
+            transition: var(--transition-theme);
         }
 
         .book-main-desc {
@@ -566,6 +592,7 @@
             border-left: 4px solid var(--accent-forest);
             padding: 24px;
             border-radius: 0 12px 12px 0;
+            transition: var(--transition-theme);
         }
 
         .thought-title {
@@ -576,6 +603,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            transition: var(--transition-theme);
         }
 
         .thought-question {
@@ -584,6 +612,7 @@
             color: var(--text-espresso);
             margin-bottom: 8px;
             font-style: italic;
+            transition: var(--transition-theme);
         }
 
         .thought-desc {
@@ -607,6 +636,7 @@
             padding: 50px 40px;
             box-shadow: 0 10px 30px rgba(44, 26, 17, 0.03);
             position: relative;
+            transition: var(--transition-theme);
         }
 
         .quiz-step {
@@ -637,6 +667,7 @@
             margin-right: 20px;
             border-radius: 2px;
             position: relative;
+            transition: var(--transition-theme);
         }
 
         .progress-bar-fill {
@@ -644,7 +675,7 @@
             background-color: var(--accent-forest);
             width: 33.3%;
             border-radius: 2px;
-            transition: width 0.4s ease;
+            transition: width 0.4s ease, background-color 0.5s ease;
         }
 
         .progress-text {
@@ -659,6 +690,7 @@
             margin-bottom: 30px;
             text-align: center;
             line-height: 1.4;
+            transition: var(--transition-theme);
         }
 
         .quiz-options {
@@ -677,7 +709,7 @@
             font-size: 1rem;
             color: var(--text-espresso);
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.25s ease, background-color 0.5s ease, border-color 0.5s ease;
             display: flex;
             align-items: center;
             gap: 16px;
@@ -702,6 +734,7 @@
             justify-content: center;
             font-size: 0.85rem;
             flex-shrink: 0;
+            transition: var(--transition-theme);
         }
 
         /* 결과 화면 디자인 */
@@ -717,12 +750,14 @@
             margin-bottom: 12px;
             font-weight: 700;
             letter-spacing: 0.05em;
+            transition: var(--transition-theme);
         }
 
         .result-keyword {
             font-size: 2.2rem;
             color: var(--text-espresso);
             margin-bottom: 24px;
+            transition: var(--transition-theme);
         }
 
         .result-description {
@@ -744,13 +779,14 @@
             align-items: center;
             gap: 24px;
             text-align: left;
+            transition: var(--transition-theme);
         }
 
         .result-book-mini-cover {
             width: 80px;
             height: 115px;
             border-radius: 6px;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
             flex-shrink: 0;
         }
 
@@ -758,6 +794,7 @@
             font-size: 1.15rem;
             margin-bottom: 6px;
             color: var(--accent-forest);
+            transition: var(--transition-theme);
         }
 
         .result-book-info p {
@@ -791,6 +828,7 @@
             color: var(--bg-warm-cream);
             padding: 80px 0 40px 0;
             border-top: 2px solid var(--accent-forest);
+            transition: var(--transition-theme);
         }
 
         .footer-grid {
@@ -804,6 +842,7 @@
             font-size: 1.4rem;
             margin-bottom: 20px;
             color: var(--bg-warm-cream);
+            transition: var(--transition-theme);
         }
 
         .footer-brand p {
@@ -813,27 +852,40 @@
             margin-bottom: 24px;
         }
 
+        /* 푸터 인터랙션 전용 토글형 버튼 디자인 */
         .footer-socials {
             display: flex;
             gap: 16px;
         }
 
-        .footer-socials a {
-            color: var(--bg-warm-cream);
+        .footer-toggle-btn {
+            background: none;
             border: 1px solid rgba(253, 251, 247, 0.2);
-            width: 36px;
-            height: 36px;
+            color: var(--bg-warm-cream);
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
+            font-size: 1.1rem;
+            cursor: pointer;
             transition: all 0.3s ease;
+            padding: 0;
         }
 
-        .footer-socials a:hover {
+        .footer-toggle-btn:hover {
             background-color: var(--accent-forest);
             border-color: var(--accent-forest);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-toggle-btn.active {
+            background-color: var(--accent-forest);
+            border-color: var(--accent-forest);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(31, 78, 55, 0.4);
         }
 
         .footer-links h4 {
@@ -871,6 +923,148 @@
             font-family: var(--font-sans);
             font-size: 0.8rem;
             color: #A99F98;
+        }
+
+        /* 감성 토스트 메시지 알림 */
+        .toast-container {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--accent-forest);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 1100;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-container.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 감성 구독 신청 모달 */
+        .cozy-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(18, 10, 5, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cozy-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--bg-warm-cream);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.5s ease, border-color 0.5s ease;
+        }
+
+        .cozy-modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--text-espresso);
+        }
+
+        .modal-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--text-espresso);
+            transition: color 0.5s ease;
+        }
+
+        .modal-content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-espresso);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            outline: none;
+            transition: all 0.3s ease, background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+        }
+
+        .modal-content input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .modal-content input:focus {
+            border-color: var(--accent-forest);
+        }
+
+        .btn-submit-sub {
+            background-color: var(--accent-forest);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit-sub:hover {
+            background-color: #173d2b;
+            transform: translateY(-2px);
         }
 
         /* 반응형 디자인 최적화 */
@@ -999,8 +1193,8 @@
             </div>
 
             <div class="room-grid">
-                <!-- 상상력의 방 -->
-                <div class="room-card" onclick="switchGardenTab('tree')">
+                <!-- 상상력의 방 (갈림길에서는 정원 영역으로 부드럽게 자동 스크롤시킵니다) -->
+                <div class="room-card" onclick="switchGardenTab('tree', true)">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
                         <span class="room-book-info" data-i18n="room1-info">상상력의 방 : 《나무》</span>
@@ -1011,7 +1205,7 @@
                 </div>
 
                 <!-- 풍자의 방 -->
-                <div class="room-card" onclick="switchGardenTab('animal')">
+                <div class="room-card" onclick="switchGardenTab('animal', true)">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-masks-theater"></i></div>
                         <span class="room-book-info" data-i18n="room2-info">풍자의 방 : 《동물농장》</span>
@@ -1022,7 +1216,7 @@
                 </div>
 
                 <!-- 품격의 방 -->
-                <div class="room-card" onclick="switchGardenTab('gentleman')">
+                <div class="room-card" onclick="switchGardenTab('gentleman', true)">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-glass-water-droplet"></i></div>
                         <span class="room-book-info" data-i18n="room3-info">품격의 방 : 《모스크바의 신사》</span>
@@ -1043,11 +1237,11 @@
                 <p class="section-desc" data-i18n="garden-desc">이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.</p>
             </div>
 
-            <!-- 정원 전환 탭 -->
+            <!-- 정원 전환 탭 (탭 자체를 누를 때는 화면 점프 스크롤이 발생하지 않아 편안합니다) -->
             <div class="garden-tab-nav">
-                <button class="garden-tab-btn active" onclick="switchGardenTab('tree')" id="tab-tree" data-i18n="tab-tree">상상력의 방 (나무)</button>
-                <button class="garden-tab-btn" onclick="switchGardenTab('animal')" id="tab-animal" data-i18n="tab-animal">풍자의 방 (동물농장)</button>
-                <button class="garden-tab-btn" onclick="switchGardenTab('gentleman')" id="tab-gentleman" data-i18n="tab-gentleman">품격의 방 (모스크바의 신사)</button>
+                <button class="garden-tab-btn active" onclick="switchGardenTab('tree', false)" id="tab-tree" data-i18n="tab-tree">상상력의 방 (나무)</button>
+                <button class="garden-tab-btn" onclick="switchGardenTab('animal', false)" id="tab-animal" data-i18n="tab-animal">풍자의 방 (동물농장)</button>
+                <button class="garden-tab-btn" onclick="switchGardenTab('gentleman', false)" id="tab-gentleman" data-i18n="tab-gentleman">품격의 방 (모스크바의 신사)</button>
             </div>
 
             <!-- 정원 세부 컨텐츠 컨테이너 -->
@@ -1065,7 +1259,6 @@
                         </div>
                     </div>
                     <div class="book-content">
-                        <!-- 배지에 data-i18n 추가하여 다국어 번역 반영 -->
                         <span class="book-badge" data-i18n="book1-badge"># 기발함 # 경계의 파괴 # 유쾌한성찰</span>
                         <h3 class="book-main-title" data-i18n="book1-main-title">상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다</h3>
                         <p class="book-main-desc" data-i18n="book1-main-desc">
@@ -1093,7 +1286,6 @@
                         </div>
                     </div>
                     <div class="book-content">
-                        <!-- 배지에 data-i18n 추가하여 다국어 번역 반영 -->
                         <span class="book-badge" data-i18n="book2-badge"># 날카로운풍자 # 현실직시 # 자유의본질</span>
                         <h3 class="book-main-title" data-i18n="book2-main-title">모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다</h3>
                         <p class="book-main-desc" data-i18n="book2-main-desc">
@@ -1121,7 +1313,6 @@
                         </div>
                     </div>
                     <div class="book-content">
-                        <!-- 배지에 data-i18n 추가하여 다국어 번역 반영 -->
                         <span class="book-badge" data-i18n="book3-badge"># 품격있는철학 # 낭만주의 # 고난속의빛</span>
                         <h3 class="book-main-title" data-i18n="book3-main-title">환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다</h3>
                         <p class="book-main-desc" data-i18n="book3-main-desc">
@@ -1254,18 +1445,29 @@
                     <p data-i18n="footer-brand-p">
                         "상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재"에서 진정한 나를 마주하는 시간을 가져보세요.
                     </p>
+                    
+                    <!-- 푸터 전용 인터랙티브 감성 토글 버튼들 -->
                     <div class="footer-socials">
-                        <a href="#" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" aria-label="브런치"><i class="fa-solid fa-pen-nib"></i></a>
-                        <a href="#" aria-label="트위터"><i class="fa-brands fa-x-twitter"></i></a>
+                        <!-- 1. 아늑한 밤 조명 토글 -->
+                        <button class="footer-toggle-btn" id="theme-toggle-btn" onclick="toggleCozyTheme()" aria-label="조명 토글">
+                            <i class="fa-regular fa-moon"></i>
+                        </button>
+                        <!-- 2. 감성 빗소리 / 클래식 건반 토글 -->
+                        <button class="footer-toggle-btn" id="music-toggle-btn" onclick="toggleCozyAudio()" aria-label="음악 토글">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                        </button>
+                        <!-- 3. 마음에 저장 (책갈피) 토글 -->
+                        <button class="footer-toggle-btn" id="bookmark-toggle-btn" onclick="toggleBookmark()" aria-label="책갈피 토글">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
                     </div>
                 </div>
                 <div class="footer-links">
                     <h4 data-i18n="footer-list-title">도서 리스트</h4>
                     <ul>
-                        <li><a href="#garden" onclick="switchGardenTab('tree')" data-i18n="footer-book1">베르나르 베르베르 《나무》</a></li>
-                        <li><a href="#garden" onclick="switchGardenTab('animal')" data-i18n="footer-book2">조지 오웰 《동물농장》</a></li>
-                        <li><a href="#garden" onclick="switchGardenTab('gentleman')" data-i18n="footer-book3">에이모 토울스 《모스크바의 신사》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('tree', true)" data-i18n="footer-book1">베르나르 베르베르 《나무》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('animal', true)" data-i18n="footer-book2">조지 오웰 《동물농장》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('gentleman', true)" data-i18n="footer-book3">에이모 토울스 《모스크바의 신사》</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
@@ -1273,7 +1475,7 @@
                     <ul>
                         <li><a href="#about" data-i18n="footer-prog1">북 살롱 스토리</a></li>
                         <li><a href="#quiz" data-i18n="footer-prog2">나의 독서 취향 테스트</a></li>
-                        <li><a href="#" data-i18n="footer-prog3">개인 맞춤형 추천 구독</a></li>
+                        <li><a href="javascript:void(0)" onclick="openSubModal()" data-i18n="footer-prog3">개인 맞춤형 추천 구독</a></li>
                     </ul>
                 </div>
             </div>
@@ -1282,6 +1484,23 @@
             </div>
         </div>
     </footer>
+
+    <!-- 알림 메시지 토스트 -->
+    <div class="toast-container" id="cozy-toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">알림 메시지</span>
+    </div>
+
+    <!-- 감성 구독 모달 -->
+    <div class="cozy-modal" id="sub-modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeSubModal()">&times;</button>
+            <h3 data-i18n="modal-title">맞춤형 추천 구독 신청</h3>
+            <p data-i18n="modal-desc">매주 당신의 사색을 깨울 영감의 질문과 맞춤형 추천 도서 리포트를 메일로 받아보세요.</p>
+            <input type="email" placeholder="email@example.com" id="sub-email-input" data-i18n-placeholder="modal-placeholder">
+            <button class="btn-submit-sub" onclick="submitSubscription()" data-i18n="modal-btn">구독 시작하기</button>
+        </div>
+    </div>
 
     <script>
         // 다국어 딕셔너리 리소스
@@ -1371,7 +1590,20 @@
                 "footer-prog1": "북 살롱 스토리",
                 "footer-prog2": "나의 독서 취향 테스트",
                 "footer-prog3": "개인 맞춤형 추천 구독",
-                "footer-copyright": "© 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다."
+                "footer-copyright": "© 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다.",
+                
+                // 새로운 다국어 리소스 추가
+                "toast-theme-dark": "서재에 아늑한 밤이 찾아왔습니다. (Espresso Night)",
+                "toast-theme-light": "서재에 따스한 아침 햇살이 비춥니다. (Warm Cream Day)",
+                "toast-music-on": "서재에 포근한 빗소리와 lofi 피아노 선율이 연주됩니다.",
+                "toast-music-off": "서재의 음악 연주를 멈췄습니다.",
+                "toast-bookmark-on": "이 서재의 공간을 마음에 정중히 책갈피해 두었습니다.",
+                "toast-bookmark-off": "등록된 서재 책갈피를 해제했습니다.",
+                "modal-title": "맞춤형 추천 구독 신청",
+                "modal-desc": "매주 당신의 사색을 가만히 두드릴 비밀 질문 카드와 맞춤형 큐레이션 서신을 받아보세요.",
+                "modal-placeholder": "이메일 주소를 적어 주세요.",
+                "modal-btn": "사색 구독 시작하기",
+                "toast-sub-success": "신청이 완료되었습니다. 사색의 우편함을 확인해 드릴게요!"
             },
             en: {
                 "logo": "My Literary Study",
@@ -1458,7 +1690,20 @@
                 "footer-prog1": "Salon Story",
                 "footer-prog2": "Curation Quiz",
                 "footer-prog3": "Custom Subscription",
-                "footer-copyright": "© 2026 My Literary Study. All rights reserved. Designed for intellectual tranquility."
+                "footer-copyright": "© 2026 My Literary Study. All rights reserved. Designed for intellectual tranquility.",
+                
+                // 영문 새로운 리소스
+                "toast-theme-dark": "A quiet, cozy night falls upon the study. (Espresso Night)",
+                "toast-theme-light": "Warm, sunny morning light returns. (Warm Cream Day)",
+                "toast-music-on": "Playing gentle procedural rain sounds & lofi ambient piano.",
+                "toast-music-off": "Ambient fireplace audio paused.",
+                "toast-bookmark-on": "This tranquil study is now saved in your bookmarked hearts.",
+                "toast-bookmark-off": "Bookmark has been gently removed.",
+                "modal-title": "Contemplative Letter Subscription",
+                "modal-desc": "Receive weekly secret letters containing profound philosophical queries and personal book match reports.",
+                "modal-placeholder": "Enter your email address",
+                "modal-btn": "Begin Curation",
+                "toast-sub-success": "Subscription complete. Your letter of contemplation is on its way!"
             }
         };
 
@@ -1534,7 +1779,6 @@
         let intervalId = null;
 
         function initRollingQuestions() {
-            // 기존 인터벌이 있으면 삭제
             if (intervalId) clearInterval(intervalId);
             
             track.innerHTML = '';
@@ -1556,7 +1800,8 @@
             }, 4000);
         }
 
-        function switchGardenTab(tabName) {
+        // 사색의 정원 탭 전환 기능 (두번째 파라미터로 불필요한 스크롤 방지 추가)
+        function switchGardenTab(tabName, shouldScroll = false) {
             // 모든 탭 해제
             document.querySelectorAll('.garden-tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.book-detail-panel').forEach(panel => panel.classList.remove('active'));
@@ -1565,13 +1810,15 @@
             document.getElementById(`tab-${tabName}`).classList.add('active');
             document.getElementById(`panel-${tabName}`).classList.add('active');
 
-            // 사색의 정원으로 자동 부드러운 스크롤 이동
-            const targetSection = document.getElementById('garden');
-            const targetOffset = targetSection.getBoundingClientRect().top + window.scrollY - 90;
-            window.scrollTo({
-                top: targetOffset,
-                behavior: 'smooth'
-            });
+            if (shouldScroll) {
+                // 부드러운 스크롤 타겟 이동
+                const targetSection = document.getElementById('garden');
+                const targetOffset = targetSection.getBoundingClientRect().top + window.scrollY - 90;
+                window.scrollTo({
+                    top: targetOffset,
+                    behavior: 'smooth'
+                });
+            }
         }
 
         const userAnswers = [];
@@ -1589,7 +1836,6 @@
         }
 
         function showQuizResult() {
-            // 가장 많이 고른 카테고리 판별 (A, B, C 중 다수결)
             const counts = { A: 0, B: 0, C: 0 };
             userAnswers.forEach(ans => {
                 counts[ans] = (counts[ans] || 0) + 1;
@@ -1605,7 +1851,6 @@
             const bookTitle = document.getElementById('result-book-title');
             const bookDesc = document.getElementById('result-book-desc');
 
-            // 카드 리셋 후 테마 추가
             bookCover.className = 'result-book-mini-cover';
 
             if (currentLang === 'ko') {
@@ -1672,6 +1917,15 @@
                 }
             });
 
+            // 플레이스홀더 번역 업데이트
+            const placeholdersToTranslate = document.querySelectorAll('[data-i18n-placeholder]');
+            placeholdersToTranslate.forEach(el => {
+                const translationKey = el.getAttribute('data-i18n-placeholder');
+                if (i18nData[lang][translationKey]) {
+                    el.placeholder = i18nData[lang][translationKey];
+                }
+            });
+
             // 롤링 리스트 리셋 및 초기화
             initRollingQuestions();
 
@@ -1692,6 +1946,190 @@
             const nextLang = currentLang === 'ko' ? 'en' : 'ko';
             updatePageLanguage(nextLang);
         });
+
+        /* ----------------------------------------------------
+           Cozy Utilities : 푸터 인터랙티브 3대 편의 기능 구현
+           ---------------------------------------------------- */
+        
+        // 1. 감성 토스트 메시지 띄우기 함수
+        function showCozyToast(key) {
+            const toast = document.getElementById('cozy-toast');
+            const messageSpan = document.getElementById('toast-message');
+            messageSpan.textContent = i18nData[currentLang][key];
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 2. 조명 토글 (Cozy Night / Morning Mode)
+        function toggleCozyTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeBtn.innerHTML = '<i class="fa-regular fa-sun"></i>';
+                themeBtn.classList.add('active');
+                showCozyToast('toast-theme-dark');
+            } else {
+                themeBtn.innerHTML = '<i class="fa-regular fa-moon"></i>';
+                themeBtn.classList.remove('active');
+                showCozyToast('toast-theme-light');
+            }
+        }
+
+        // 3. 서재 음악 토글 (Procedural Web Audio Engine)
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let noteInterval = null;
+        let whiteNoiseNode = null;
+
+        function toggleCozyAudio() {
+            const audioBtn = document.getElementById('music-toggle-btn');
+            
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            if (isAudioPlaying) {
+                // 음악 정지
+                if (noteInterval) clearInterval(noteInterval);
+                if (whiteNoiseNode) {
+                    try { whiteNoiseNode.stop(); } catch(e) {}
+                }
+                isAudioPlaying = false;
+                audioBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                audioBtn.classList.remove('active');
+                showCozyToast('toast-music-off');
+            } else {
+                // 음악 재생 시작
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                playRainBackground();
+                playLofiMelody();
+                
+                isAudioPlaying = true;
+                audioBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                audioBtn.classList.add('active');
+                showCozyToast('toast-music-on');
+            }
+        }
+
+        // 백색소음 합성 (우산 위 부드러운 빗소리 시뮬레이션)
+        function playRainBackground() {
+            const bufferSize = audioCtx.sampleRate * 2;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+            
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.loop = true;
+            
+            // 빗소리 느낌을 주기 위해 주파수 밴드 필터링 적용
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+            
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime); // 매우 고요하고 잔잔한 세기
+            
+            whiteNoise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            whiteNoise.start();
+            whiteNoiseNode = whiteNoise;
+        }
+
+        // 포근한 Lofi 벨 사운드 멜로디 생성기
+        function playLofiMelody() {
+            // 따뜻한 펜타토닉 마이너 스케일 음역대
+            const lofiScale = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63]; 
+            
+            noteInterval = setInterval(() => {
+                if (!isAudioPlaying) return;
+                
+                const randomHz = lofiScale[Math.floor(Math.random() * lofiScale.length)];
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine'; // 가장 아늑하고 깨끗한 톤의 삼각파형 배음
+                osc.frequency.setValueAtTime(randomHz, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                // 어택은 아주 부드럽고 디케이는 수채화처럼 흘러가게 ramp 적용
+                gain.gain.linearRampToValueAtTime(0.03, audioCtx.currentTime + 1.2);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 5.5);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 6.0);
+            }, 4500); // 4.5초마다 아늑한 화음이 퍼짐
+        }
+
+        // 4. 책갈피 토글
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const bookmarkBtn = document.getElementById('bookmark-toggle-btn');
+            isBookmarked = !isBookmarked;
+            
+            if (isBookmarked) {
+                bookmarkBtn.innerHTML = '<i class="fa-solid fa-bookmark"></i>';
+                bookmarkBtn.classList.add('active');
+                showCozyToast('toast-bookmark-on');
+            } else {
+                bookmarkBtn.innerHTML = '<i class="fa-regular fa-bookmark"></i>';
+                bookmarkBtn.classList.remove('active');
+                showCozyToast('toast-bookmark-off');
+            }
+        }
+
+        // 5. 모달 제어 시스템
+        function openSubModal() {
+            const modal = document.getElementById('sub-modal');
+            modal.classList.add('show');
+            document.getElementById('sub-email-input').value = '';
+        }
+
+        function closeSubModal() {
+            document.getElementById('sub-modal').classList.remove('show');
+        }
+
+        function submitSubscription() {
+            const emailInput = document.getElementById('sub-email-input').value.trim();
+            if (emailInput === '') {
+                const alertMsg = currentLang === 'ko' ? "이메일을 바르게 입력해 주세요." : "Please enter a valid email address.";
+                showToastCustom(alertMsg);
+                return;
+            }
+            
+            closeSubModal();
+            showCozyToast('toast-sub-success');
+        }
+
+        // 유연한 범용 토스트 노티파이어
+        function showToastCustom(msg) {
+            const toast = document.getElementById('cozy-toast');
+            const messageSpan = document.getElementById('toast-message');
+            messageSpan.textContent = msg;
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
 
         // 웹사이트 초기 로드 시 한글 버전으로 첫 로딩 실행
         window.addEventListener('DOMContentLoaded', () => {

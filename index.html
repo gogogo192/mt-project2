@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재</title>
+    <!-- 구글 폰트: Noto Serif KR (명조), Noto Sans KR (고딕, 보조용), Playfair Display (영문 감성 명조) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- 아이콘 폰트 FontAwesome (장식용) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* 웜크림 북카페 테마 */
+            --bg-warm-cream: #F9F4EB;
+            --bg-card: #FAF6EE;
+            --text-espresso: #2C1A11;
+            --text-muted: #5C4A3E;
+            --accent-forest: #1F4E37;
+            --accent-forest-light: #EBF2EE;
+            --accent-bronze: #C5A880; /* 빈티지 황동색 */
+            --accent-bronze-dark: #A88B63;
+            --border-color: #E6DFD3;
+            --font-serif: 'Noto Serif KR', 'Playfair Display', serif;
+            --font-sans: 'Noto Sans KR', sans-serif;
+            --transition-theme: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+            --candle-glow: rgba(197, 168, 128, 0.15);
+        }
+
+        /* 아늑한 밤(다크) 모드 테마 변수 재정의: 앤티크 마호가니 목조 서재 느낌 */
+        body.dark-theme {
+            --bg-warm-cream: #140D09;
+            --bg-card: #1E140F;
+            --text-espresso: #F5EFEB;
+            --text-muted: #A6958B;
+            --accent-forest: #4EAA78;
+            --accent-forest-light: #1B2920;
+            --accent-bronze: #D9BE9B;
+            --accent-bronze-dark: #B59B78;
+            --border-color: #36241A;
+            --candle-glow: rgba(217, 190, 155, 0.25);
+        }
+
+        /* 영어 모드일 때 타이포그래피 미장센 강화 */
+        html[lang="en"] {
+            --font-serif: 'Playfair Display', 'Noto Serif KR', serif;
+        }
+
+        /* 기본 초기화 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-warm-cream);
+            color: var(--text-espresso);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: var(--transition-theme);
+            
+            /* 빈티지 클래식 세로 벽지 문양 + 고유 섬유질 입체감 구현 */
+            background-image: 
+                /* 세로 스트라이프 무늬 */
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(197, 168, 128, 0.04) 49px, rgba(197, 168, 128, 0.04) 51px, transparent 51px, transparent 100px),
+                /* 종이/미세 섬유질 질감 시뮬레이션 */
+                radial-gradient(rgba(44, 26, 17, 0.015) 1px, transparent 0),
+                radial-gradient(rgba(44, 26, 17, 0.015) 1px, transparent 0);
+            background-size: 100px 100%, 8px 8px, 8px 8px;
+            background-position: 0 0, 0 0, 4px 4px;
+        }
+
+        body.dark-theme {
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(217, 190, 155, 0.02) 49px, rgba(217, 190, 155, 0.02) 51px, transparent 51px, transparent 100px),
+                radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0),
+                radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0);
+        }
+
+        /* 공통 스타일 */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-family: var(--font-serif);
+            font-weight: 300;
+            word-break: keep-all;
+            transition: var(--transition-theme);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+            transition: var(--transition-theme);
+        }
+
+        /* 머리 장식 및 꼬리 오너먼트 (Victorian Flourish) */
+        .vintage-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            color: var(--accent-bronze);
+        }
+        
+        .vintage-ornament::before,
+        .vintage-ornament::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-bronze), transparent);
+        }
+
+        /* 상단 네비게이션 - 북카페 전용 우드톤 및 황동 디테일 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background-color: rgba(249, 244, 235, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent-bronze);
+            transition: all 0.3s ease, background-color 0.5s ease;
+        }
+
+        body.dark-theme header {
+            background-color: rgba(20, 13, 9, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-forest);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+        }
+
+        .nav-right-box {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-forest);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-forest);
+        }
+
+        /* 언어 전환 버튼 (황동 코인 형태) */
+        .lang-switch-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-bronze);
+            color: var(--text-espresso);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: inset 0px 1px 3px rgba(0,0,0,0.05), 0px 2px 4px rgba(44, 26, 17, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch-btn:hover {
+            background-color: var(--accent-bronze);
+            color: var(--bg-warm-cream);
+            box-shadow: 0px 4px 10px rgba(197, 168, 128, 0.3);
+        }
+
+        /* 모바일 햄버거 메뉴 */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-espresso);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 125px;
+            position: relative;
+        }
+
+        /* 촛불 연출 스탠드 데코레이션 */
+        .vintage-lamp-icon {
+            font-size: 2.2rem;
+            color: var(--accent-bronze);
+            margin-bottom: 10px;
+            animation: lightFlicker 3s infinite alternate;
+        }
+
+        @keyframes lightFlicker {
+            0%, 100% { opacity: 0.9; transform: scale(1); text-shadow: 0 0 10px rgba(197, 168, 128, 0.4); }
+            50% { opacity: 1; transform: scale(1.03); text-shadow: 0 0 20px rgba(197, 168, 128, 0.8); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-bronze-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            margin-bottom: 24px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5.5vw, 3.5rem);
+            line-height: 1.45;
+            margin-bottom: 40px;
+            color: var(--text-espresso);
+            word-break: keep-all;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+            transition: var(--transition-theme);
+        }
+
+        body.dark-theme .hero-title {
+            text-shadow: 1px 1px 15px rgba(217, 190, 155, 0.15);
+        }
+
+        /* 흐르는 질문 연출 (고풍스러운 가죽 표지 느낌 보더 장착) */
+        .rolling-questions {
+            max-width: 800px;
+            width: 90%;
+            margin: 20px auto 50px auto;
+            position: relative;
+            height: 90px;
+            overflow: hidden;
+            border: 3px double var(--accent-bronze);
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0px 0px 15px rgba(44, 26, 17, 0.05);
+            transition: var(--transition-theme);
+        }
+
+        .question-track {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+            width: 100%;
+        }
+
+        .question-item {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(0.95rem, 3vw, 1.25rem);
+            font-style: italic;
+            color: var(--accent-forest);
+            font-weight: 600;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 40px auto;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .scroll-down {
+            margin-top: 20px;
+            animation: bounce 2s infinite;
+            color: var(--accent-bronze-dark);
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .intro-section {
+            background-color: var(--bg-card);
+            border-top: 2px solid var(--accent-bronze);
+            border-bottom: 2px solid var(--accent-bronze);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 75px auto;
+        }
+
+        .section-tag {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--accent-bronze-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+            margin-bottom: 24px;
+            color: var(--text-espresso);
+            line-height: 1.4;
+            transition: var(--transition-theme);
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* 도서 갈림길 그리드 (양피지 디테일 적용) */
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 50px;
+        }
+
+        .room-card {
+            background: var(--bg-warm-cream);
+            /* 양피지 2중 프레임 장식 테두리 */
+            border: 4px double var(--accent-bronze);
+            border-radius: 8px;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.5s ease, border-color 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 500px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(44, 26, 17, 0.05);
+        }
+
+        /* 책 모서리 금속 보강 장식 스타일 */
+        .room-card::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 15px;
+            height: 15px;
+            border-top: 2px solid var(--accent-bronze);
+            border-right: 2px solid var(--accent-bronze);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .room-card::before {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            width: 15px;
+            height: 15px;
+            border-bottom: 2px solid var(--accent-bronze);
+            border-left: 2px solid var(--accent-bronze);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--candle-glow);
+            border-color: var(--accent-forest);
+        }
+
+        .room-icon {
+            font-size: 2.6rem;
+            color: var(--accent-bronze-dark);
+            margin-bottom: 30px;
+            opacity: 0.9;
+            transition: var(--transition-theme);
+        }
+
+        .room-title {
+            font-size: 1.45rem;
+            margin-bottom: 16px;
+            color: var(--text-espresso);
+            line-height: 1.35;
+            transition: var(--transition-theme);
+        }
+
+        .room-book-info {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--accent-forest);
+            font-weight: 600;
+            background-color: var(--accent-forest-light);
+            padding: 4px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 24px;
+            width: fit-content;
+            transition: var(--transition-theme);
+        }
+
+        .room-quote {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 30px;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .room-btn {
+            background: none;
+            border: none;
+            color: var(--text-espresso);
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 0;
+            transition: gap 0.25s ease, color 0.5s ease;
+        }
+
+        .room-card:hover .room-btn {
+            color: var(--accent-forest);
+            gap: 15px;
+        }
+
+        .garden-section {
+            background-color: var(--bg-warm-cream);
+        }
+
+        .garden-tab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .garden-tab-btn {
+            background-color: transparent;
+            border: 1.5px solid var(--accent-bronze);
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease, background-color 0.5s ease;
+        }
+
+        .garden-tab-btn:hover {
+            border-color: var(--accent-forest);
+            color: var(--accent-forest);
+        }
+
+        .garden-tab-btn.active {
+            background-color: var(--accent-forest);
+            border-color: var(--accent-forest);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(31, 78, 55, 0.25);
+        }
+
+        .book-detail-container {
+            position: relative;
+            min-height: 520px;
+        }
+
+        .book-detail-panel {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+        }
+
+        .book-detail-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        /* 3D 책 시각화 입체 모델링 */
+        .book-visual {
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        .book-3d {
+            width: 260px;
+            height: 380px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-15deg);
+            transition: transform 0.5s ease;
+            box-shadow: 15px 15px 30px rgba(44, 26, 17, 0.2);
+        }
+
+        .book-3d:hover {
+            transform: rotateY(-5deg) translateY(-5px);
+        }
+
+        .book-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            border-radius: 3px 12px 12px 3px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+            color: #ffffff;
+            transform: translateZ(10px);
+            box-shadow: inset 4px 0 10px rgba(0,0,0,0.25);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.2), rgba(0,0,0,0));
+            border-radius: 3px 0 0 3px;
+        }
+
+        .book-tree { background: linear-gradient(135deg, #1b4d3e, #0a251c); }
+        .book-animal { background: linear-gradient(135deg, #8a2e2b, #4a1513); }
+        .book-gentleman { background: linear-gradient(135deg, #1f3a52, #0d1b2a); }
+
+        .book-cover-tag {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .book-cover-title {
+            font-size: 1.8rem;
+            line-height: 1.3;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .book-cover-author {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* 책 상세 내용 */
+        .book-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .book-badge {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--accent-forest);
+            letter-spacing: 0.05em;
+            transition: var(--transition-theme);
+        }
+
+        .book-main-title {
+            font-size: 2.1rem;
+            line-height: 1.35;
+            color: var(--text-espresso);
+            transition: var(--transition-theme);
+        }
+
+        .book-main-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+        }
+
+        .thought-point-box {
+            background-color: var(--bg-card);
+            border: 2px solid var(--accent-bronze);
+            border-left: 5px solid var(--accent-forest);
+            padding: 24px;
+            border-radius: 4px;
+            transition: var(--transition-theme);
+            box-shadow: inset 0px 0px 10px rgba(197, 168, 128, 0.03);
+        }
+
+        .thought-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-forest);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-theme);
+        }
+
+        .thought-question {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-espresso);
+            margin-bottom: 8px;
+            font-style: italic;
+            transition: var(--transition-theme);
+        }
+
+        .thought-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .action-section {
+            background-color: var(--bg-card);
+            border-top: 2px solid var(--accent-bronze);
+            border-bottom: 2px solid var(--accent-bronze);
+            overflow: hidden;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-warm-cream);
+            border: 4px double var(--accent-bronze);
+            border-radius: 12px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(44, 26, 17, 0.05);
+            position: relative;
+            transition: var(--transition-theme);
+        }
+
+        .quiz-step {
+            display: none;
+        }
+
+        .quiz-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .progress-bar-bg {
+            height: 4px;
+            background-color: var(--border-color);
+            width: 100%;
+            margin-right: 20px;
+            border-radius: 2px;
+            position: relative;
+            transition: var(--transition-theme);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--accent-forest);
+            width: 20%;
+            border-radius: 2px;
+            transition: width 0.4s ease, background-color 0.5s ease;
+        }
+
+        .progress-text {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .quiz-question-title {
+            font-size: 1.45rem;
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.45;
+            transition: var(--transition-theme);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-option-btn {
+            background-color: var(--bg-warm-cream);
+            border: 1px solid var(--accent-bronze);
+            padding: 20px 24px;
+            border-radius: 8px;
+            text-align: left;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--text-espresso);
+            cursor: pointer;
+            transition: all 0.25s ease, background-color 0.5s ease, border-color 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .quiz-option-btn:hover {
+            border-color: var(--accent-forest);
+            background-color: var(--accent-forest-light);
+            transform: translateX(4px);
+        }
+
+        .quiz-option-num {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            color: var(--accent-forest);
+            background-color: rgba(31, 78, 55, 0.1);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: var(--transition-theme);
+        }
+
+        /* 결과 화면 디자인 */
+        .result-container {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            color: var(--accent-forest);
+            font-family: var(--font-sans);
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: var(--transition-theme);
+        }
+
+        .result-keyword {
+            font-size: 2.2rem;
+            color: var(--text-espresso);
+            margin-bottom: 24px;
+            transition: var(--transition-theme);
+        }
+
+        .result-description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 40px auto;
+            line-height: 1.8;
+        }
+
+        .recommended-book-box {
+            background-color: var(--accent-forest-light);
+            border: 2px solid var(--accent-bronze);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            text-align: left;
+            transition: var(--transition-theme);
+        }
+
+        .result-book-mini-cover {
+            width: 80px;
+            height: 115px;
+            border-radius: 6px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .result-book-info h4 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: var(--accent-forest);
+            transition: var(--transition-theme);
+        }
+
+        .result-book-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .btn-restart {
+            background-color: var(--accent-forest);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(31, 78, 55, 0.2);
+            font-weight: 600;
+        }
+
+        .btn-restart:hover {
+            background-color: #173d2b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(31, 78, 55, 0.3);
+        }
+
+        footer {
+            background-color: var(--text-espresso);
+            color: var(--bg-warm-cream);
+            padding: 80px 0 40px 0;
+            border-top: 4px solid var(--accent-bronze);
+            transition: var(--transition-theme);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(2, 1fr);
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--bg-warm-cream);
+            transition: var(--transition-theme);
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: #A99F98;
+            max-width: 320px;
+            margin-bottom: 24px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-toggle-btn {
+            background: none;
+            border: 1px solid rgba(253, 251, 247, 0.2);
+            color: var(--bg-warm-cream);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .footer-toggle-btn:hover {
+            background-color: var(--accent-forest);
+            border-color: var(--accent-forest);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-toggle-btn.active {
+            background-color: var(--accent-forest);
+            border-color: var(--accent-forest);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(31, 78, 55, 0.4);
+        }
+
+        .footer-links h4 {
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+            color: #A99F98;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--bg-warm-cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 300;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-forest);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(253, 251, 247, 0.1);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: #A99F98;
+        }
+
+        /* 감성 토스트 메시지 알림 */
+        .toast-container {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--accent-forest);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 1100;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-container.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 감성 구독 신청 모달 */
+        .cozy-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(18, 10, 5, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .cozy-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--bg-warm-cream);
+            border: 3px double var(--accent-bronze);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.5s ease, border-color 0.5s ease;
+        }
+
+        .cozy-modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close-btn:hover {
+            color: var(--text-espresso);
+        }
+
+        .modal-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: var(--text-espresso);
+            transition: color 0.5s ease;
+        }
+
+        .modal-content p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--accent-bronze);
+            background-color: var(--bg-card);
+            color: var(--text-espresso);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            outline: none;
+            transition: all 0.3s ease, background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+        }
+
+        .modal-content input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .modal-content input:focus {
+            border-color: var(--accent-forest);
+        }
+
+        .btn-submit-sub {
+            background-color: var(--accent-forest);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit-sub:hover {
+            background-color: #173d2b;
+            transform: translateY(-2px);
+        }
+
+        /* 반응형 디자인 최적화 */
+        @media (max-width: 991px) {
+            .room-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .room-card {
+                min-height: auto;
+            }
+            .book-detail-panel {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .book-visual {
+                order: -1;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+            .nav-right-box {
+                gap: 12px;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-warm-cream);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .quiz-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span data-i18n="logo">나만의 문학 서재</span>
+            </a>
+            <div class="nav-right-box">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#" class="active" data-i18n="nav-home">홈</a></li>
+                    <li><a href="#about" data-i18n="nav-about">서재의 의미</a></li>
+                    <li><a href="#rooms" data-i18n="nav-rooms">세 개의 갈림길</a></li>
+                    <li><a href="#garden" data-i18n="nav-garden">사색의 정원</a></li>
+                    <li><a href="#quiz" data-i18n="nav-quiz">나만의 첫 페이지</a></li>
+                </ul>
+                <!-- 다국어 토글 버튼 -->
+                <button class="lang-switch-btn" id="lang-switch-btn">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span id="lang-text">EN</span>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <!-- 촛불/조명 데코레이션 아이콘 -->
+            <div class="vintage-lamp-icon">
+                <i class="fa-solid fa-candle-holder"></i>
+            </div>
+            
+            <span class="hero-subtitle" data-i18n="hero-subtitle">Boutique Literary Archive</span>
+            <h1 class="hero-title" data-i18n="hero-title">상상과 풍자, 그리고 품격으로 채워진<br>나만의 문학 서재</h1>
+            
+            <!-- 기묘한 질문 흐름 연출 -->
+            <div class="rolling-questions">
+                <div class="question-track" id="question-track">
+                    <!-- 스크립트에서 다국어 데이터를 기반으로 동적 생성됩니다 -->
+                </div>
+            </div>
+
+            <p class="hero-description" data-i18n="hero-description">
+                어려운 비평이나 따분한 요약을 넘어서서, 오롯이 한 문장의 질문이 마음에 던지는 파장을 따라가 보세요. 가볍고 흥미로운 사색에서 당신의 진짜 문학적 취향이 시작됩니다.
+            </p>
+
+            <a href="#about" class="scroll-down">
+                <span data-i18n="hero-scroll">사색 여행 시작하기</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="intro-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="about-tag">About the Salon</span>
+                <h2 class="section-title" data-i18n="about-title">책을 덮은 뒤 비로소 시작되는<br>진짜 독서의 시간</h2>
+                <div class="vintage-ornament">
+                    <i class="fa-solid fa-paperclip"></i>
+                </div>
+                <p class="section-desc" data-i18n="about-desc">
+                    우리는 정답을 주는 책보다, 가슴 설레는 '질문'을 남기는 소설을 좋아합니다. 복잡하고 지루한 일상에서 벗어나, 당신의 호기심과 상상을 일깨울 사색의 공간으로 당신을 초대합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="rooms-section" id="rooms">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="rooms-tag">Three Paths</span>
+                <h2 class="section-title" data-i18n="rooms-title">당신의 영혼이 끌리는<br>세 개의 갈림길</h2>
+                <p class="section-desc" data-i18n="rooms-desc">지적 갈증을 자극하는 세 가지 정체성 중에서 지금 당신의 호기심을 이끄는 문을 두드려보세요.</p>
+            </div>
+
+            <div class="room-grid">
+                <!-- 상상력의 방 -->
+                <div class="room-card" onclick="switchGardenTab('tree', true)">
+                    <div>
+                        <div class="room-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <span class="room-book-info" data-i18n="room1-info">상상력의 방 : 《나무》</span>
+                        <h3 class="room-title" data-i18n="room1-title">기발한 상상과 뒤집힌 우화</h3>
+                        <p class="room-quote" data-i18n="room1-quote">"인간의 상식과 경계를 허무는 꼬마 신들의 세상, 그리고 우리 인생의 또 다른 이면을 관찰하다."</p>
+                    </div>
+                    <button class="room-btn"><span data-i18n="room-btn-text">사색의 정원으로 입장</span> <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- 풍자의 방 -->
+                <div class="room-card" onclick="switchGardenTab('animal', true)">
+                    <div>
+                        <div class="room-icon"><i class="fa-solid fa-masks-theater"></i></div>
+                        <span class="room-book-info" data-i18n="room2-info">풍자의 방 : 《동물농장》</span>
+                        <h3 class="room-title" data-i18n="room2-title">이면을 꿰뚫는 날카로운 풍자</h3>
+                        <p class="room-quote" data-i18n="room2-quote">"동물들의 반란 뒤에 감춰진 무서운 진실. 우리는 과연 누구를 위해 일하고, 얼마나 자유로운가?"</p>
+                    </div>
+                    <button class="room-btn"><span data-i18n="room-btn-text">사색의 정원으로 입장</span> <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- 품격의 방 -->
+                <div class="room-card" onclick="switchGardenTab('gentleman', true)">
+                    <div>
+                        <div class="room-icon"><i class="fa-solid fa-glass-water-droplet"></i></div>
+                        <span class="room-book-info" data-i18n="room3-info">품격의 방 : 《모스크바의 신사》</span>
+                        <h3 class="room-title" data-i18n="room3-title">어두운 날 피어나는 삶의 품위</h3>
+                        <p class="room-quote" data-i18n="room3-quote">"호텔이라는 감옥 안에서 낭만과 지혜로 자신만의 제국을 일구어낸 한 지식인의 위엄."</p>
+                    </div>
+                    <button class="room-btn"><span data-i18n="room-btn-text">사색의 정원으로 입장</span> <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="garden-section" id="garden">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="garden-tag">Garden of Contemplation</span>
+                <h2 class="section-title" data-i18n="garden-title">사색의 정원에 머물다</h2>
+                <p class="section-desc" data-i18n="garden-desc">이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.</p>
+            </div>
+
+            <!-- 정원 전환 탭 -->
+            <div class="garden-tab-nav">
+                <button class="garden-tab-btn active" onclick="switchGardenTab('tree', false)" id="tab-tree" data-i18n="tab-tree">상상력의 방 (나무)</button>
+                <button class="garden-tab-btn" onclick="switchGardenTab('animal', false)" id="tab-animal" data-i18n="tab-animal">풍자의 방 (동물농장)</button>
+                <button class="garden-tab-btn" onclick="switchGardenTab('gentleman', false)" id="tab-gentleman" data-i18n="tab-gentleman">품격의 방 (모스크바의 신사)</button>
+            </div>
+
+            <!-- 정원 세부 컨텐츠 컨테이너 -->
+            <div class="book-detail-container">
+                
+                <!-- 나무 상세 -->
+                <div class="book-detail-panel active" id="panel-tree">
+                    <div class="book-visual">
+                        <div class="book-3d">
+                            <div class="book-cover book-tree">
+                                <span class="book-cover-tag" data-i18n="cover-tag-bestseller">베스트셀러</span>
+                                <h3 class="book-cover-title" data-i18n="cover-title-tree">나무</h3>
+                                <span class="book-cover-author" data-i18n="cover-author-tree">베르나르 베르베르</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-content">
+                        <span class="book-badge" data-i18n="book1-badge"># 기발함 # 경계의 파괴 # 유쾌한성찰</span>
+                        <h3 class="book-main-title" data-i18n="book1-main-title">상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다</h3>
+                        <p class="book-main-desc" data-i18n="book1-main-desc">
+                            베르베르 특유의 천재적인 상상력이 극대화된 우화집입니다. 내일 아침 갑자기 수명이 숫자로 눈앞에 표시된다면, 혹은 거인들의 서재에 놓인 인간들의 상자가 지구라면? 당연한 세계를 깨고 나오는 지적 즐거움을 안겨줍니다.
+                        </p>
+                        <div class="thought-point-box">
+                            <div class="thought-title">
+                                <i class="fa-regular fa-comment-dots"></i> <span data-i18n="thought-title-text">오늘의 사색 질문</span>
+                            </div>
+                            <div class="thought-question" data-i18n="book1-thought-q">“만약 신들의 세계에 우리가 배우는 ‘인간 육성 시뮬레이션’이 있다면?”</div>
+                            <p class="thought-desc" data-i18n="book1-thought-desc">우리의 시련과 극적인 삶이 사실은 초보 신의 서툰 조작 실수였다는 유쾌하고도 기묘한 설정은, 되레 오늘을 견디는 우리에게 위로와 새로운 시선을 선물합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 동물농장 상세 -->
+                <div class="book-detail-panel" id="panel-animal">
+                    <div class="book-visual">
+                        <div class="book-3d">
+                            <div class="book-cover book-animal">
+                                <span class="book-cover-tag" data-i18n="cover-tag-classic">세기의 명작</span>
+                                <h3 class="book-cover-title" data-i18n="cover-title-animal">동물농장</h3>
+                                <span class="book-cover-author" data-i18n="cover-author-animal">조지 오웰</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-content">
+                        <span class="book-badge" data-i18n="book2-badge"># 날카로운풍자 # 현실직시 # 자유의본질</span>
+                        <h3 class="book-main-title" data-i18n="book2-main-title">모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다</h3>
+                        <p class="book-main-desc" data-i18n="book2-main-desc">
+                            농장주의 폭정에 맞서 혁명을 일으킨 동물들의 우화입니다. 그러나 권력을 쥔 돼지들이 점차 부패하고 감시 체제를 공고히 하는 과정을 통해, 인류 역사 속 독재와 권력의 오만이 지닌 위선을 날카롭게 도려냅니다.
+                        </p>
+                        <div class="thought-point-box">
+                            <div class="thought-title">
+                                <i class="fa-regular fa-comment-dots"></i> <span data-i18n="thought-title-text">오늘의 사색 질문</span>
+                            </div>
+                            <div class="thought-question" data-i18n="book2-thought-q">“우리는 자유롭다는 착각에 빠져 눈먼 노동을 하고 있는 것은 아닐까?”</div>
+                            <p class="thought-desc" data-i18n="book2-thought-desc">스스로 주인이 되었다고 생각한 동물들이 밤낮으로 뼈 빠지게 일하며 의심조차 하지 못하는 현실은, 오늘날 복잡한 거대 구조 속을 살아가는 현대인들에게 서늘한 경종을 울립니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 모스크바의 신사 상세 -->
+                <div class="book-detail-panel" id="panel-gentleman">
+                    <div class="book-visual">
+                        <div class="book-3d">
+                            <div class="book-cover book-gentleman">
+                                <span class="book-cover-tag" data-i18n="cover-tag-modern">현대 고전</span>
+                                <h3 class="book-cover-title" data-i18n="cover-title-gentleman">모스크바의<br>신사</h3>
+                                <span class="book-cover-author" data-i18n="cover-author-gentleman">에이모 토울스</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-content">
+                        <span class="book-badge" data-i18n="book3-badge"># 품격있는철학 # 낭만주의 # 고난속의빛</span>
+                        <h3 class="book-main-title" data-i18n="book3-main-title">환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다</h3>
+                        <p class="book-main-desc" data-i18n="book3-main-desc">
+                            러시아 혁명 직후, 메트로폴 호텔 다락방에 평생 연금된 로스토프 백작의 눈부신 삶의 철학입니다. 급변하는 바깥 세상의 살벌한 피바람 속에서도, 그는 품위를 지키며 지성과 환대, 그리고 진실한 우정을 피워냅니다.
+                        </p>
+                        <div class="thought-point-box">
+                            <div class="thought-title">
+                                <i class="fa-regular fa-comment-dots"></i> <span data-i18n="thought-title-text">오늘의 사색 질문</span>
+                            </div>
+                            <div class="thought-question" data-i18n="book3-thought-q">“삶의 날씨를 우리가 통제할 수 없다면, 우리는 무엇을 조절할 수 있을까?”</div>
+                            <p class="thought-desc" data-i18n="book3-thought-desc">"한 인간이 자신의 처지를 지배하지 않으면, 그 처지가 그 인간을 지배하게 된다"라는 백작의 대사처럼, 아무리 누추하고 제약된 공간일지라도 나만의 루틴과 위트를 지켜내는 영혼의 단단함을 가르쳐 줍니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="action-section" id="quiz">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="quiz-tag">Find Your Question</span>
+                <h2 class="section-title" data-i18n="quiz-title">오늘 밤, 당신의 생각을 깨워줄<br>단 하나의 질문은?</h2>
+                <p class="section-desc" data-i18n="quiz-desc">가벼운 취향 선택을 통해 지금 당신의 마음에 가장 가까운 키워드와 추천 소설을 알아보세요.</p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- 질문 단계 1 (기묘한 문) -->
+                <div class="quiz-step active" id="step-1">
+                    <div class="quiz-progress">
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 20%;"></div></div>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 1 of 5</span>
+                    </div>
+                    <h3 class="quiz-question-title" data-i18n="q1-title">오래된 서재 모퉁이에서 발견한 굳게 닫힌 비밀의 문, 어떤 모습인가요?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option-btn" onclick="nextQuizStep(1, 'A')">
+                            <span class="quiz-option-num">A</span>
+                            <span data-i18n="q1-optA">기묘한 빛의 수식들과 별빛이 은은하게 떠돌며 깜빡이는 나무 문</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(1, 'B')">
+                            <span class="quiz-option-num">B</span>
+                            <span data-i18n="q1-optB">묵직한 철제 보강재와 감시구멍이 뚫린 역사적 비밀을 품은 문</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(1, 'C')">
+                            <span class="quiz-option-num">C</span>
+                            <span data-i18n="q1-optC">빈티지 황동 손잡이와 묵직한 마호가니 나무로 조각된 우아한 문</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 질문 단계 2 (이방인의 질문) -->
+                <div class="quiz-step" id="step-2">
+                    <div class="quiz-progress">
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 40%;"></div></div>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 2 of 5</span>
+                    </div>
+                    <h3 class="quiz-question-title" data-i18n="q2-title">찻잔을 사이에 둔 이방인이 당신의 생각을 두드립니다. 어떤 질문이 가장 마음에 머무나요?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option-btn" onclick="nextQuizStep(2, 'A')">
+                            <span class="quiz-option-num">A</span>
+                            <span data-i18n="q2-optA">"우주의 관점에서 오늘의 당신의 사소한 고민은 어떻게 보일까요?"</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(2, 'B')">
+                            <span class="quiz-option-num">B</span>
+                            <span data-i18n="q2-optB">"보이지 않는 사회적 보이지 않는 통제와 지배 구조 속에서 우리는 진짜 자유로운가요?"</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(2, 'C')">
+                            <span class="quiz-option-num">C</span>
+                            <span data-i18n="q2-optC">"당신을 둘러싼 모든 환경이 구속될 때 당신은 어떤 일상의 품위를 지킬 건가요?"</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 질문 단계 3 (오르골의 멜로디) -->
+                <div class="quiz-step" id="step-3">
+                    <div class="quiz-progress">
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 60%;"></div></div>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 3 of 5</span>
+                    </div>
+                    <h3 class="quiz-question-title" data-i18n="q3-title">오래된 오르골의 태엽을 가만히 돌려봅니다. 방 안에 흘러나오는 멜로디의 결은?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option-btn" onclick="nextQuizStep(3, 'A')">
+                            <span class="quiz-option-num">A</span>
+                            <span data-i18n="q3-optA">유쾌하게 튀어오르며 중력을 거스르는 듯한 몽환적인 왈츠</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(3, 'B')">
+                            <span class="quiz-option-num">B</span>
+                            <span data-i18n="q3-optB">나직한 행진곡으로 시작하여 가늘고 서글픈 선율로 흐르는 단조 곡</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(3, 'C')">
+                            <span class="quiz-option-num">C</span>
+                            <span data-i18n="q3-optC">재즈 가득한 피아노와 타닥타닥 타오르는 모닥불 소리가 섞인 스윙 테마</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 질문 단계 4 (초능력) -->
+                <div class="quiz-step" id="step-4">
+                    <div class="quiz-progress">
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 80%;"></div></div>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 4 of 5</span>
+                    </div>
+                    <h3 class="quiz-question-title" data-i18n="q4-title">단 하루 동안 신비한 철학의 능력을 가질 수 있다면, 무엇을 선택하고 싶나요?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option-btn" onclick="nextQuizStep(4, 'A')">
+                            <span class="quiz-option-num">A</span>
+                            <span data-i18n="q4-optA">타인의 머릿속 무한한 환상과 또 다른 지구를 직접 구경하는 눈</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(4, 'B')">
+                            <span class="quiz-option-num">B</span>
+                            <span data-i18n="q4-optB">눈앞의 거짓말과 세상을 감싸고 있는 교묘한 위선을 꿰뚫어 보는 통찰</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(4, 'C')">
+                            <span class="quiz-option-num">C</span>
+                            <span data-i18n="q4-optC">어떤 재앙이나 속박 속에서도 평화롭고 고상한 영혼의 중심을 유지하는 힘</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 질문 단계 5 (사색의 동반 음료) -->
+                <div class="quiz-step" id="step-5">
+                    <div class="quiz-progress">
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 5 of 5</span>
+                    </div>
+                    <h3 class="quiz-question-title" data-i18n="q5-title">비가 추적추적 내리는 창가 아래 사색의 동반자로 어떤 잔을 채우실 건가요?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option-btn" onclick="nextQuizStep(5, 'A')">
+                            <span class="quiz-option-num">A</span>
+                            <span data-i18n="q5-optA">시트러스 향과 푸른 별빛을 머금은 몽환적이고 독특한 허브 블렌딩 티</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(5, 'B')">
+                            <span class="quiz-option-num">B</span>
+                            <span data-i18n="q5-optB">설탕 한 방울도 섞이지 않은 지독하게 묵직하고 날카로운 원두 에스프레소</span>
+                        </button>
+                        <button class="quiz-option-btn" onclick="nextQuizStep(5, 'C')">
+                            <span class="quiz-option-num">C</span>
+                            <span data-i18n="q5-optC">깊은 오크통에서 부드럽게 숙성된 은은한 향의 빈티지 포트 와인 한 잔</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 분석 로딩 단계 -->
+                <div class="quiz-step" id="step-loading">
+                    <div style="text-align: center; padding: 50px 0;">
+                        <i class="fa-solid fa-feather-pointed" style="font-size: 3.2rem; color: var(--accent-forest); animation: lightFlicker 1.5s infinite alternate; margin-bottom: 24px; display: inline-block;"></i>
+                        <h3 data-i18n="quiz-loading-title" style="font-size: 1.3rem;">당신의 영혼에 어울리는 책장을 정리하는 중...</h3>
+                        <p data-i18n="quiz-loading-desc" style="color: var(--text-muted); font-size: 0.95rem; margin-top: 10px;">사색의 흔적들을 모아 서재의 책들과 매칭하고 있습니다.</p>
+                    </div>
+                </div>
+
+                <!-- 결과 단계 -->
+                <div class="quiz-step" id="step-result">
+                    <div class="result-container">
+                        <p class="result-title" data-i18n="res-title">나만을 위한 문학 첫 페이지 결과</p>
+                        <h3 class="result-keyword" id="result-keyword-text">"상상력이 꿈틀거리는 몽상가"</h3>
+                        
+                        <!-- 사색 분포도 시각화 차트 바 -->
+                        <div class="score-breakdown" style="margin: 35px auto; max-width: 500px; text-align: left;">
+                            <!-- 상상력 영역 -->
+                            <div style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; font-family: var(--font-sans); font-weight: 600;">
+                                    <span data-i18n="score-A-label">상상력의 깊이 (Whimsicality)</span>
+                                    <span id="score-A-val" style="color: var(--accent-forest);">0%</span>
+                                </div>
+                                <div style="height: 6px; background-color: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                    <div id="score-A-bar" style="height: 100%; background-color: var(--accent-forest); width: 0%; transition: width 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);"></div>
+                                </div>
+                            </div>
+                            <!-- 풍자 비판 영역 -->
+                            <div style="margin-bottom: 16px;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; font-family: var(--font-sans); font-weight: 600;">
+                                    <span data-i18n="score-B-label">진실을 향한 시선 (Analytical Insight)</span>
+                                    <span id="score-B-val" style="color: var(--accent-forest);">0%</span>
+                                </div>
+                                <div style="height: 6px; background-color: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                    <div id="score-B-bar" style="height: 100%; background-color: var(--accent-forest); width: 0%; transition: width 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);"></div>
+                                </div>
+                            </div>
+                            <!-- 품격 영역 -->
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; font-family: var(--font-sans); font-weight: 600;">
+                                    <span data-i18n="score-C-label">영혼의 고고함 (Romantic Grace)</span>
+                                    <span id="score-C-val" style="color: var(--accent-forest);">0%</span>
+                                </div>
+                                <div style="height: 6px; background-color: var(--border-color); border-radius: 3px; overflow: hidden;">
+                                    <div id="score-C-bar" style="height: 100%; background-color: var(--accent-forest); width: 0%; transition: width 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="result-description" id="result-desc-text">
+                            당신은 기발하고 남들이 생각하지 않는 호기심에 강하게 매료되는 성향이 있습니다. 경직된 틀을 깨트릴 때 해방감을 느끼는 독서 비기너에게는 일상의 경계를 가뿐히 뛰어넘는 가볍고 통쾌한 질문이 필요합니다.
+                        </p>
+                        
+                        <!-- 도서 추천 연동 영역 -->
+                        <div class="recommended-book-box">
+                            <div class="result-book-mini-cover book-tree" id="result-book-cover">
+                                <!-- 디자인 CSS 적용용 배경 -->
+                            </div>
+                            <div class="result-book-info">
+                                <h4 id="result-book-title">《나무》 - 베르나르 베르베르</h4>
+                                <p id="result-book-desc">"기묘한 상상 속 꼬마 신들의 사색 질문을 만나 지금의 당신의 경계를 뛰어넘어 보세요."</p>
+                            </div>
+                        </div>
+
+                        <button class="btn-restart" id="btn-restart" onclick="restartQuiz()" data-i18n="res-btn-restart">질문 다시 고르기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 data-i18n="logo">나만의 문학 서재</h3>
+                    <p data-i18n="footer-brand-p">
+                        "상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재"에서 진정한 나를 마주하는 시간을 가져보세요.
+                    </p>
+                    
+                    <!-- 푸터 전용 인터랙티브 감성 토글 버튼들 -->
+                    <div class="footer-socials">
+                        <!-- 1. 아늑한 밤 조명 토글 -->
+                        <button class="footer-toggle-btn" id="theme-toggle-btn" onclick="toggleCozyTheme()" aria-label="조명 토글">
+                            <i class="fa-regular fa-moon"></i>
+                        </button>
+                        <!-- 2. 감성 빗소리 / 클래식 건반 토글 -->
+                        <button class="footer-toggle-btn" id="music-toggle-btn" onclick="toggleCozyAudio()" aria-label="음악 토글">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                        </button>
+                        <!-- 3. 마음에 저장 (책갈피) 토글 -->
+                        <button class="footer-toggle-btn" id="bookmark-toggle-btn" onclick="toggleBookmark()" aria-label="책갈피 토글">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer-list-title">도서 리스트</h4>
+                    <ul>
+                        <li><a href="#garden" onclick="switchGardenTab('tree', true)" data-i18n="footer-book1">베르나르 베르베르 《나무》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('animal', true)" data-i18n="footer-book2">조지 오웰 《동물농장》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('gentleman', true)" data-i18n="footer-book3">에이모 토울스 《모스크바의 신사》</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer-prog-title">프로그램 안내</h4>
+                    <ul>
+                        <li><a href="#about" data-i18n="footer-prog1">북 살롱 스토리</a></li>
+                        <li><a href="#quiz" data-i18n="footer-prog2">나의 독서 취향 테스트</a></li>
+                        <li><a href="javascript:void(0)" onclick="openSubModal()" data-i18n="footer-prog3">개인 맞춤형 추천 구독</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom" data-i18n="footer-copyright">
+                &copy; 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 알림 메시지 토스트 -->
+    <div class="toast-container" id="cozy-toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">알림 메시지</span>
+    </div>
+
+    <!-- 감성 구독 모달 -->
+    <div class="cozy-modal" id="sub-modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeSubModal()">&times;</button>
+            <h3 data-i18n="modal-title">맞춤형 추천 구독 신청</h3>
+            <p data-i18n="modal-desc">매주 당신의 사색을 깨울 영감의 질문과 맞춤형 추천 도서 리포트를 메일로 받아보세요.</p>
+            <input type="email" placeholder="email@example.com" id="sub-email-input" data-i18n-placeholder="modal-placeholder">
+            <button class="btn-submit-sub" onclick="submitSubscription()" data-i18n="modal-btn">구독 시작하기</button>
+        </div>
+    </div>
+
+    <script>
+        // 다국어 딕셔너리 리소스
+        const i18nData = {
+            ko: {
+                "logo": "나만의 문학 서재",
+                "nav-home": "홈",
+                "nav-about": "서재의 의미",
+                "nav-rooms": "세 개의 갈림길",
+                "nav-garden": "사색의 정원",
+                "nav-quiz": "나만의 첫 페이지",
+                "hero-subtitle": "Boutique Literary Archive",
+                "hero-title": "상상과 풍자, 그리고 품격으로 채워진<br>나만의 문학 서재",
+                "hero-description": "어려운 비평이나 따분한 요약을 넘어서서, 오롯이 한 문장의 질문이 마음에 던지는 파장을 따라가 보세요. 가볍고 흥미로운 사색에서 당신의 진짜 문학적 취향이 시작됩니다.",
+                "hero-scroll": "사색 여행 시작하기",
+                "about-tag": "About the Salon",
+                "about-title": "책을 덮은 뒤 비로소 시작되는<br>진짜 독서의 시간",
+                "about-desc": "우리는 정답을 주는 책보다, 가슴 설레는 '질문'을 남기는 소설을 좋아합니다. 복잡하고 지루한 일상에서 벗어나, 당신의 호기심과 상상을 일깨울 사색의 공간으로 당신을 초대합니다.",
+                "rooms-tag": "Three Paths",
+                "rooms-title": "당신의 영혼이 끌리는<br>세 개의 갈림길",
+                "rooms-desc": "지적 갈증을 자극하는 세 가지 정체성 중에서 지금 당신의 호기심을 이끄는 문을 두드려보세요.",
+                "room1-info": "상상력의 방 : 《나무》",
+                "room1-title": "기발한 상상과 뒤집힌 우화",
+                "room1-quote": "\"인간의 상식과 경계를 허무는 꼬마 신들의 세상, 그리고 우리 인생의 또 다른 이면을 관찰하다.\"",
+                "room2-info": "풍자의 방 : 《동물농장》",
+                "room2-title": "이면을 꿰뚫는 날카로운 풍자",
+                "room2-quote": "\"동물들의 반란 뒤에 감춰진 무서운 진실. 우리는 과연 누구를 위해 일하고, 얼마나 자유로운가?\"",
+                "room3-info": "품격의 방 : 《모스크바의 신사》",
+                "room3-title": "어두운 날 피어나는 삶의 품위",
+                "room3-quote": "\"호텔이라는 감옥 안에서 낭만과 지혜로 자신만의 제국을 일구어낸 한 지식인의 위엄.\"",
+                "room-btn-text": "사색의 정원으로 입장",
+                "garden-tag": "Garden of Contemplation",
+                "garden-title": "사색의 정원에 머물다",
+                "garden-desc": "이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.",
+                "tab-tree": "상상력의 방 (나무)",
+                "tab-animal": "풍자의 방 (동물농장)",
+                "tab-gentleman": "품격의 방 (모스크바의 신사)",
+                "cover-tag-bestseller": "베스트셀러",
+                "cover-tag-classic": "세기의 명작",
+                "cover-tag-modern": "현대 고전",
+                "cover-title-tree": "나무",
+                "cover-author-tree": "베르나르 베르베르",
+                "cover-title-animal": "동물농장",
+                "cover-author-animal": "조지 오웰",
+                "cover-title-gentleman": "모스크바의<br>신사",
+                "cover-author-gentleman": "에이모 토울스",
+                "book1-badge": "# 기발함 # 경계의 파괴 # 유쾌한성찰",
+                "book1-main-title": "상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다",
+                "book1-main-desc": "베르베르 특유의 천재적인 상상력이 극대화된 우화집입니다. 내일 아침 갑자기 수명이 숫자로 눈앞에 표시된다면, 혹은 거인들의 서재에 놓인 인간들의 상자가 지구라면? 당연한 세계를 깨고 나오는 지적 즐거움을 안겨줍니다.",
+                "thought-title-text": "오늘의 사색 질문",
+                "book1-thought-q": "“만약 신들의 세계에 우리가 배우는 ‘인간 육성 시뮬레이션’이 있다면?”",
+                "book1-thought-desc": "우리의 시련과 극적인 삶이 사실은 초보 신의 서툰 조작 실수였다는 유쾌하고도 기묘한 설정은, 되레 오늘을 견디는 우리에게 위로와 새로운 시선을 선물합니다.",
+                "book2-badge": "# 날카로운풍자 # 현실직시 # 자유의본질",
+                "book2-main-title": "모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다",
+                "book2-main-desc": "농장주의 폭정에 맞서 혁명을 일으킨 동물들의 우화입니다. 그러나 권력을 쥔 돼지들이 점차 부패하고 감시 체제를 공고히 하는 과정을 통해, 인류 역사 속 독재와 권력의 오만이 지닌 위선을 날카롭게 도려냅니다.",
+                "book2-thought-q": "“우리는 자유롭다는 착각에 빠져 눈먼 노동을 하고 있는 것은 아닐까?”",
+                "book2-thought-desc": "스스로 주인이 되었다고 생각한 동물들이 밤낮으로 뼈 빠지게 일하며 의심조차 하지 못하는 현실은, 오늘날 복잡한 거대 구조 속을 살아가는 현대인들에게 서늘한 경종을 울립니다.",
+                "book3-badge": "# 품격있는철학 # 낭만주의 # 고난속의빛",
+                "book3-main-title": "환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다",
+                "book3-main-desc": "러시아 혁명 직후, 메트로폴 호텔 다락방에 평생 연금된 로스토프 백작의 눈부신 삶의 철학입니다. 급변하는 바깥 세상의 살벌한 피바람 속에서도, 그는 품위를 지키며 지성과 환대, 그리고 진실한 우정을 피워냅니다.",
+                "book3-thought-q": "“삶의 날씨를 우리가 통제할 수 없다면, 우리는 무엇을 조절할 수 있을까?”",
+                "book3-thought-desc": "\"한 인간이 자신의 처지를 지배하지 않으면, 그 처지가 그 인간을 지배하게 된다\"라는 백작의 대사처럼, 아무리 누추하고 제약된 공간일지라도 나만의 루틴과 위트를 지켜내는 영혼의 단단함을 가르쳐 줍니다.",
+                "quiz-tag": "Find Your Question",
+                "quiz-title": "오늘 밤, 당신의 생각을 깨워줄<br>단 하나의 질문은?",
+                "quiz-desc": "가벼운 취향 선택을 통해 지금 당신의 마음에 가장 가까운 키워드와 추천 소설을 알아보세요.",
+                "q-progress-text": "질문",
+                
+                // 업그레이드된 질문 5가지 딕셔너리 (KO)
+                "q1-title": "오래된 서재 모퉁이에서 발견한 굳게 닫힌 비밀의 문, 어떤 모습인가요?",
+                "q1-optA": "기묘한 빛의 수식들과 별빛이 은은하게 떠돌며 깜빡이는 나무 문",
+                "q1-optB": "묵직한 철제 보강재와 감시구멍이 뚫린 역사적 비밀을 품은 문",
+                "q1-optC": "빈티지 황동 손잡이와 묵직한 마호가니 나무로 조각된 우아한 문",
+                
+                "q2-title": "찻잔을 사이에 둔 이방인이 당신의 생각을 두드립니다. 어떤 질문이 가장 마음에 머무나요?",
+                "q2-optA": "\"우주의 관점에서 오늘의 당신의 사소한 고민은 어떻게 보일까요?\"",
+                "q2-optB": "\"보이지 않는 사회적 보이지 않는 통제와 지배 구조 속에서 우리는 진짜 자유로운가요?\"",
+                "q2-optC": "\"당신을 둘러싼 모든 환경이 구속될 때 당신은 어떤 일상의 품위를 지킬 건가요?\"",
+                
+                "q3-title": "오래된 오르골의 태엽을 가만히 돌려봅니다. 방 안에 흘러나오는 멜로디의 결은?",
+                "q3-optA": "유쾌하게 튀어오르며 중력을 거스르는 듯한 몽환적인 왈츠",
+                "q3-optB": "나직한 행진곡으로 시작하여 가늘고 서글픈 선율로 흐르는 단조 곡",
+                "q3-optC": "재즈 가득한 피아노와 타닥타닥 타오르는 모닥불 소리가 섞인 스윙 테마",
+                
+                "q4-title": "단 하루 동안 신비한 철학의 능력을 가질 수 있다면, 무엇을 선택하고 싶나요?",
+                "q4-optA": "타인의 머릿속 무한한 환상과 또 다른 지구를 직접 구경하는 눈",
+                "q4-optB": "눈앞의 거짓말과 세상을 감싸고 있는 교묘한 위선을 꿰뚫어 보는 통찰",
+                "q4-optC": "어떤 재앙이나 속박 속에서도 평화롭고 고상한 영혼의 중심을 유지하는 힘",
+                
+                "q5-title": "비가 추적추적 내리는 창가 아래 사색의 동반자로 어떤 잔을 채우실 건가요?",
+                "q5-optA": "시트러스 향과 푸른 별빛을 머금은 몽환적이고 독특한 허브 블렌딩 티",
+                "q5-optB": "설탕 한 방울도 섞이지 않은 지독하게 묵직하고 날카로운 원두 에스프레소",
+                "q5-optC": "깊은 오크통에서 부드럽게 숙성된 은은한 향의 빈티지 포트 와인 한 잔",
+
+                "quiz-loading-title": "당신의 영혼에 어울리는 책장을 정리하는 중...",
+                "quiz-loading-desc": "사색의 흔적들을 모아 서재의 책들과 매칭하고 있습니다.",
+                "score-A-label": "상상력의 깊이 (Whimsicality)",
+                "score-B-label": "진실을 향한 시선 (Analytical Insight)",
+                "score-C-label": "영혼의 고고함 (Romantic Grace)",
+
+                "res-title": "나만을 위한 문학 첫 페이지 결과",
+                "res-btn-restart": "질문 다시 고르기",
+                "footer-brand-p": "\"상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재\"에서 진정한 나를 마주하는 시간을 가져보세요.",
+                "footer-list-title": "도서 리스트",
+                "footer-book1": "베르나르 베르베르 《나무》",
+                "footer-book2": "조지 오웰 《동물농장》",
+                "footer-book3": "에이모 토울스 《모스크바의 신사》",
+                "footer-prog-title": "프로그램 안내",
+                "footer-prog1": "북 살롱 스토리",
+                "footer-prog2": "나의 독서 취향 테스트",
+                "footer-prog3": "개인 맞춤형 추천 구독",
+                "footer-copyright": "© 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다.",
+                
+                // 감성 전용 다국어 리소스
+                "toast-theme-dark": "서재에 아늑한 밤이 찾아왔습니다. (Espresso Night)",
+                "toast-theme-light": "서재에 따스한 아침 햇살이 비춥니다. (Warm Cream Day)",
+                "toast-music-on": "서재에 포근한 빗소리와 lofi 피아노 선율이 연주됩니다.",
+                "toast-music-off": "서재의 음악 연주를 멈췄습니다.",
+                "toast-bookmark-on": "이 서재의 공간을 마음에 정중히 책갈피해 두었습니다.",
+                "toast-bookmark-off": "등록된 서재 책갈피를 해제했습니다.",
+                "modal-title": "맞춤형 추천 구독 신청",
+                "modal-desc": "매주 당신의 사색을 가만히 두드릴 비밀 질문 카드와 맞춤형 큐레이션 서신을 받아보세요.",
+                "modal-placeholder": "이메일 주소를 적어 주세요.",
+                "modal-btn": "사색 구독 시작하기",
+                "toast-sub-success": "신청이 완료되었습니다. 사색의 우편함을 확인해 드릴게요!"
+            },
+            en: {
+                "logo": "My Literary Study",
+                "nav-home": "Home",
+                "nav-about": "The Archive",
+                "nav-rooms": "Three Paths",
+                "nav-garden": "Garden of Solitude",
+                "nav-quiz": "My First Page",
+                "hero-subtitle": "Boutique Literary Archive",
+                "hero-title": "My Own Literary Study<br>Filled with Imagination, Satire, and Dignity",
+                "hero-description": "Go beyond heavy literary criticism or dull plot summaries, and follow the waves of simple yet provocative questions. Your genuine literary taste begins with simple, immersive thoughts.",
+                "hero-scroll": "Begin the Journey of Contemplation",
+                "about-tag": "About the Salon",
+                "about-title": "The True Reading Experience<br>Begins After Closing the Book",
+                "about-desc": "We love books that leave us with heart-stirring 'questions' rather than rigid answers. Escape the mundane routine and step into an intimate room designed to awaken your curiosity and imagination.",
+                "rooms-tag": "Three Paths",
+                "rooms-title": "Three Paths Calling<br>Unto Your Soul",
+                "rooms-desc": "Knock on the door of the path that whispers to your intellectual curiosity today.",
+                "room1-info": "Room of Imagination: 《The Tree》",
+                "room1-title": "Brilliant Fantasies and Inverted Fables",
+                "room1-quote": "\"Observe the whimsical world of apprentice gods breaking through the boundaries of human common sense.\"",
+                "room2-info": "Room of Satire: 《Animal Farm》",
+                "room2-title": "Sharp Satire Piercing Below the Surface",
+                "room2-quote": "\"The terrifying truth hidden behind the animals' rebellion. Who are we truly working for, and are we truly free?\"",
+                "room3-info": "Room of Dignity: 《A Gentleman in Moscow》",
+                "room3-title": "Dignity Blown in the Darkest of Times",
+                "room3-quote": "\"The majestic spirit of a gentleman who built his own empire with romance and wisdom inside a hotel prison.\"",
+                "room-btn-text": "Enter the Garden of Contemplation",
+                "garden-tag": "Garden of Contemplation",
+                "garden-title": "Linger in the Garden of Thoughts",
+                "garden-desc": "Listen closely to the whispers of our selected books, and encounter their profound inspirations and philosophical queries.",
+                "tab-tree": "Imagination (The Tree)",
+                "tab-animal": "Satire (Animal Farm)",
+                "tab-gentleman": "Dignity (A Gentleman in Moscow)",
+                "cover-tag-bestseller": "Bestseller",
+                "cover-tag-classic": "Masterpiece",
+                "cover-tag-modern": "Modern Classic",
+                "cover-title-tree": "The Tree",
+                "cover-author-tree": "Bernard Werber",
+                "cover-title-animal": "Animal<br>Farm",
+                "cover-author-animal": "George Orwell",
+                "cover-title-gentleman": "A Gentleman<br>in Moscow",
+                "cover-author-gentleman": "Amor Towles",
+                "book1-badge": "# Whimsicality # BreakingBoundaries # JoyfulContemplation",
+                "book1-main-title": "Shedding the Blindfold of Habits<br>with Questions Beyond Imagination",
+                "book1-main-desc": "A brilliant collection of short stories showcasing Werber's unparalleled imagination. What if your lifespan was constantly shown as a number over your eyes? What if the Earth was just an experimental box inside a giant's library?",
+                "thought-title-text": "Today's Contemplative Question",
+                "book1-thought-q": "“What if there's a 'Human Breeding Simulator' played by apprentice gods?”",
+                "book1-thought-desc": "The witty setup that our major struggles are just a slip of the hand by an amateur god offers an unexpected sense of comfort and a brand-new lens to view our lives.",
+                "book2-badge": "# SharpSatire # RealityCheck # EssenceOfFreedom",
+                "book2-main-title": "All animals are equal,<br>but some animals are more equal than others",
+                "book2-main-desc": "A world-renowned political fable following the animals' rebellion against their oppressive master. As the elite pigs gradually corrupt and tighten their grip, Orwell dissects the grim hypocrisy of absolute power.",
+                "book2-thought-q": "“Are we performing blind labor while living under the illusion of freedom?”",
+                "book2-thought-desc": "The sight of animals toiling day and night, believing they are working for themselves, tolls a silent bell to modern citizens living inside complex structural systems.",
+                "book3-badge": "# ElegantPhilosophy # Romanticism # LightInDarkness",
+                "book3-main-title": "When Circumstances Lock Me Up,<br>My True Nobility of Soul Begins",
+                "book3-main-desc": "A heartwarming philosophy of Count Rostov, who is sentenced to lifetime house arrest inside the attic of Hotel Metropol. Despite the violent changes outside, he maintains his grace, wit, and romantic ideals.",
+                "book3-thought-q": "“If we cannot control the weather of life, what is it that we can truly govern?”",
+                "book3-thought-desc": "\"If a man does not master his circumstances then he is bound to be mastered by them.\" Like his timeless quote, this masterpiece teaches us how to preserve our inner sanctuary under any constraints.",
+                "quiz-tag": "Find Your Question",
+                "quiz-title": "What Single Question<br>Will Awaken Your Mind Tonight?",
+                "quiz-desc": "Take this brief taste curation test to find the book and philosophical question that matches your inner state.",
+                "q-progress-text": "Question",
+                
+                // 업그레이드된 질문 5가지 딕셔너리 (EN)
+                "q1-title": "What does the locked secret door look like, which you stumbled upon in the corner of the dusty study?",
+                "q1-optA": "A floating wooden door shimmering with glowing mathematical formulas and stardust",
+                "q1-optB": "A heavy steel-reinforced iron gate with a barred viewport holding historic secrets",
+                "q1-optC": "An elegant mahogany door carefully carved with vintage brass handle ornaments",
+                
+                "q2-title": "A stranger sitting opposite you over warm cups of tea knocks on your mind. Which question stays with you?",
+                "q2-optA": "\"From an cosmic perspective, how minor would today's small worries seem to you?\"",
+                "q2-optB": "\"Under invisible social controls and systems of power, are we truly living a free life?\"",
+                "q2-optC": "\"When every single boundary of your life is restricted, what tiny grace of routine will you keep?\"",
+                
+                "q3-title": "You gently wind up a small vintage music box. What is the texture of the melody that flows into the room?",
+                "q3-optA": "A whimsical, dream-like waltz that leaps and skips as if defying gravity",
+                "q3-optB": "A quiet solemn march that gradually shifts into a melancholic solo flute tone",
+                "q3-optC": "A swing jazz piano mixed with the gentle crackling sounds of a cozy open fireplace",
+                
+                "q4-title": "If you could possess one miraculous philosophical ability for just a day, which one would you choose?",
+                "q4-optA": "An eye that can look into the endless whimsical fantasies and alternative worlds in others' heads",
+                "q4-optB": "An insight that immediately pierces through lies and complex hypocrisies wrapping the world",
+                "q4-optC": "A strength of soul that preserves an unyielding, serene nobility under any cage or disaster",
+                
+                "q5-title": "As a companion of contemplation under the rainy window, what beverage will you fill your glass with?",
+                "q5-optA": "A mystical citrus herbal tea carrying a touch of celestial stardust colors",
+                "q5-optB": "A heavy, sharp double-shot espresso without a single drop of sugar to keep the mind awake",
+                "q5-optC": "A glass of vintage port wine aged softly inside dark wooden barrels",
+
+                "quiz-loading-title": "Arranging the bookshelves matching your soul...",
+                "quiz-loading-desc": "Gathering your traces of contemplation to find the perfect book from our salon.",
+                "score-A-label": "Whimsicality of Imagination",
+                "score-B-label": "Analytical Insight of Truth",
+                "score-C-label": "Romantic Grace of Soul",
+
+                "res-title": "Your Custom Literary Recommendation",
+                "res-btn-restart": "Retake Curation",
+                "footer-brand-p": "Rediscover your true self in \"My Own Literary Study,\" a delicate space filled with imagination, satire, and classic dignity.",
+                "footer-list-title": "Curated Books",
+                "footer-book1": "Bernard Werber 《The Tree》",
+                "footer-book2": "George Orwell 《Animal Farm》",
+                "footer-book3": "Amor Towles 《A Gentleman in Moscow》",
+                "footer-prog-title": "Features",
+                "footer-prog1": "Salon Story",
+                "footer-prog2": "Curation Quiz",
+                "footer-prog3": "Custom Subscription",
+                "footer-copyright": "© 2026 My Literary Study. All rights reserved. Designed for intellectual tranquility.",
+                
+                // 영문 감성 전용 리소스
+                "toast-theme-dark": "A quiet, cozy night falls upon the study. (Espresso Night)",
+                "toast-theme-light": "Warm, sunny morning light returns. (Warm Cream Day)",
+                "toast-music-on": "Playing gentle procedural rain sounds & lofi ambient piano.",
+                "toast-music-off": "Ambient fireplace audio paused.",
+                "toast-bookmark-on": "This tranquil study is now saved in your bookmarked hearts.",
+                "toast-bookmark-off": "Bookmark has been gently removed.",
+                "modal-title": "Contemplative Letter Subscription",
+                "modal-desc": "Receive weekly secret letters containing profound philosophical queries and personal book match reports.",
+                "modal-placeholder": "Enter your email address",
+                "modal-btn": "Begin Curation",
+                "toast-sub-success": "Subscription complete. Your letter of contemplation is on its way!"
+            }
+        };
+
+        // 히어로 섹션 질문 롤링용 다국어 리스트
+        const rollingQuestionsData = {
+            ko: [
+                "“만약 신이 세상을 만든 연습생이라면?”",
+                "“우리는 정말로 진정한 자유를 누리고 있는가?”",
+                "“모든 것을 빼앗긴 극한의 상황에서 품격을 지킬 수 있을까?”"
+            ],
+            en: [
+                "“What if the creator of our universe was just a clumsy apprentice?”",
+                "“Are we truly living under the sweet illusion of freedom?”",
+                "“How do we preserve our grace when stripped of everything else?”"
+            ]
+        };
+
+        // 현재 선택된 언어 상태 ('ko' 또는 'en')
+        let currentLang = 'ko';
+
+        const header = document.getElementById('header');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(249, 244, 235, 0.95)';
+                header.style.boxShadow = '0 4px 20px rgba(44, 26, 17, 0.04)';
+            } else {
+                header.style.backgroundColor = 'rgba(249, 244, 235, 0.9)';
+                header.style.boxShadow = 'none';
+            }
+
+            // 스크롤 시 해당 섹션 네비게이션 액티브화
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-links a');
+            
+            let currentSec = '';
+            sections.forEach(sec => {
+                const secTop = sec.offsetTop;
+                if (window.scrollY >= secTop - 120) {
+                    currentSec = sec.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentSec}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                icon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        let questionIndex = 0;
+        const track = document.getElementById('question-track');
+        let intervalId = null;
+
+        function initRollingQuestions() {
+            if (intervalId) clearInterval(intervalId);
+            
+            track.innerHTML = '';
+            const questions = rollingQuestionsData[currentLang];
+            
+            questions.forEach(q => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'question-item';
+                itemDiv.textContent = q;
+                track.appendChild(itemDiv);
+            });
+
+            questionIndex = 0;
+            track.style.transform = `translateY(0px)`;
+
+            intervalId = setInterval(() => {
+                questionIndex = (questionIndex + 1) % questions.length;
+                track.style.transform = `translateY(-${questionIndex * 90}px)`; // 흐르는 90px 간격 대응
+            }, 4000);
+        }
+
+        // 사색의 정원 탭 전환 기능
+        function switchGardenTab(tabName, shouldScroll = false) {
+            // 모든 탭 해제
+            document.querySelectorAll('.garden-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.book-detail-panel').forEach(panel => panel.classList.remove('active'));
+
+            // 해당 탭 활성화
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            document.getElementById(`panel-${tabName}`).classList.add('active');
+
+            if (shouldScroll) {
+                // 부드러운 스크롤 타겟 이동
+                const targetSection = document.getElementById('garden');
+                const targetOffset = targetSection.getBoundingClientRect().top + window.scrollY - 90;
+                window.scrollTo({
+                    top: targetOffset,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // 업그레이드된 5문항 답변 기록 어레이
+        const userAnswers = [];
+        
+        function nextQuizStep(currentStep, answer) {
+            userAnswers[currentStep - 1] = answer;
+            
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            
+            if (currentStep < 5) {
+                document.getElementById(`step-${currentStep + 1}`).classList.add('active');
+            } else {
+                // 깃털펜 로딩 연출 가동
+                document.getElementById('step-loading').classList.add('active');
+                setTimeout(() => {
+                    document.getElementById('step-loading').classList.remove('active');
+                    showQuizResult();
+                }, 1800); // 1.8초 동안 아늑한 분위기의 딜레이 부여
+            }
+        }
+
+        function showQuizResult() {
+            const counts = { A: 0, B: 0, C: 0 };
+            userAnswers.forEach(ans => {
+                counts[ans] = (counts[ans] || 0) + 1;
+            });
+
+            // 게이지바 비율 수치 산출 (백분율)
+            const percentA = Math.round((counts.A / 5) * 100);
+            const percentB = Math.round((counts.B / 5) * 100);
+            const percentC = Math.round((counts.C / 5) * 100);
+
+            // 게이지바 요소에 트랜지션 및 수치 할당
+            document.getElementById('score-A-val').textContent = `${percentA}%`;
+            document.getElementById('score-A-bar').style.width = `${percentA}%`;
+            
+            document.getElementById('score-B-val').textContent = `${percentB}%`;
+            document.getElementById('score-B-bar').style.width = `${percentB}%`;
+            
+            document.getElementById('score-C-val').textContent = `${percentC}%`;
+            document.getElementById('score-C-bar').style.width = `${percentC}%`;
+
+            let dominantType = 'A'; // 기본값
+            if (counts.B > counts.A && counts.B >= counts.C) dominantType = 'B';
+            else if (counts.C > counts.A && counts.C > counts.B) dominantType = 'C';
+
+            const keywordText = document.getElementById('result-keyword-text');
+            const descText = document.getElementById('result-desc-text');
+            const bookCover = document.getElementById('result-book-cover');
+            const bookTitle = document.getElementById('result-book-title');
+            const bookDesc = document.getElementById('result-book-desc');
+
+            bookCover.className = 'result-book-mini-cover';
+
+            if (currentLang === 'ko') {
+                if (dominantType === 'A') {
+                    keywordText.textContent = '"상상력의 날개를 펼친 몽상가"';
+                    descText.textContent = '당신은 상투적이고 일상적인 질문에 따분함을 느끼고 기상천외한 우주와 환상에 귀를 기울일 때 눈이 반짝이는 예술가적 독서가입니다. 엉뚱하고 경이로운 지적 여행이 당신의 마음을 두드립니다.';
+                    bookCover.classList.add('book-tree');
+                    bookTitle.textContent = '《나무》 - 베르나르 베르베르';
+                    bookDesc.textContent = '"만약 신이 세상을 관찰하는 연습생이라면?"과 같은 기상천외한 세상을 들여다보며 자유로운 생각의 전율을 만나보세요.';
+                } else if (dominantType === 'B') {
+                    keywordText.textContent = '"진실을 탐구하는 날카로운 조율사"';
+                    descText.textContent = '당신은 단편적인 소설적 허구보다도 그것이 감추고 있는 날카로운 철학이나 역사적 통찰, 현실 사회의 구조적 풍자에 깊이 공감하는 현실주의적 탐구형 독서가입니다.';
+                    bookCover.classList.add('book-animal');
+                    bookTitle.textContent = '《동물농장》 - 조지 오웰';
+                    bookDesc.textContent = '우화의 거울을 통해 우리 현실의 시스템과 변질된 권력을 곱씹어 보며, 잃어버렸던 진짜 삶의 자유에 대해 차분히 답해 보세요.';
+                } else {
+                    keywordText.textContent = '"삶의 미학을 소유한 낭만주의자"';
+                    descText.textContent = '당신은 아무리 어두운 역경이 찾아와도 자신만의 향기와 음악, 고상한 품위로 공간의 기류를 바꾸는 사색 깊은 낭만형 신사입니다. 깊은 감동과 철학이 어우러진 잔잔한 고전을 원합니다.';
+                    bookCover.classList.add('book-gentleman');
+                    bookTitle.textContent = '《모스크바의 신사》 - 에이모 토울스';
+                    bookDesc.textContent = '갇혀 있는 일상일지라도 당신의 품위를 지켜줄 아름다운 신사의 여정을 동행하며 당신의 삶에도 따스한 조명을 켜 보시길 권장합니다.';
+                }
+            } else { // 영문 결과 출력
+                if (dominantType === 'A') {
+                    keywordText.textContent = '"A Dreamer with Boundless Imagination"';
+                    descText.textContent = 'You feel suffocated by ordinary routines and ignite your passion when meeting whimsical universes. You need breathtaking questions that lightly dismantle daily constraints.';
+                    bookCover.classList.add('book-tree');
+                    bookTitle.textContent = '《The Tree》 - Bernard Werber';
+                    bookDesc.textContent = 'Embark on a magnificent thought experiment of apprentice gods to discover your mind\'s next horizon.';
+                } else if (dominantType === 'B') {
+                    keywordText.textContent = '"A Sharp Seeker of Truth & Integrity"';
+                    descText.textContent = 'You appreciate deep political satire and structural ironies far more than simple romances. You possess a keen eye that peers into society\'s underlying currents.';
+                    bookCover.classList.add('book-animal');
+                    bookTitle.textContent = '《Animal Farm》 - George Orwell';
+                    bookDesc.textContent = 'Gaze into the mirror of Orwell\'s masterfully written fable and reflect on the absolute meaning of human freedom.';
+                } else {
+                    keywordText.textContent = '"A Romantic Guard of Grace & Aesthetics"';
+                    descText.textContent = 'No matter how devastating the storm is outside, you are a deep romantic who brightens up rooms with music, fragrances, and majestic gentility. You search for timeless classics.';
+                    bookCover.classList.add('book-gentleman');
+                    bookTitle.textContent = '《A Gentleman in Moscow》 - Amor Towles';
+                    bookDesc.textContent = 'Walk beside Count Rostov as he builds an exquisite universe of his own inside a restrictive room.';
+                }
+            }
+
+            document.getElementById('step-result').classList.add('active');
+        }
+
+        function restartQuiz() {
+            userAnswers.length = 0; // 초기화
+            document.getElementById('step-result').classList.remove('active');
+            document.getElementById('step-1').classList.add('active');
+        }
+
+        function updatePageLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.setAttribute('lang', lang);
+
+            // 일반 번역 요소 업데이트
+            const elementsToTranslate = document.querySelectorAll('[data-i18n]');
+            elementsToTranslate.forEach(el => {
+                const translationKey = el.getAttribute('data-i18n');
+                if (i18nData[lang][translationKey]) {
+                    el.innerHTML = i18nData[lang][translationKey];
+                }
+            });
+
+            // 플레이스홀더 번역 업데이트
+            const placeholdersToTranslate = document.querySelectorAll('[data-i18n-placeholder]');
+            placeholdersToTranslate.forEach(el => {
+                const translationKey = el.getAttribute('data-i18n-placeholder');
+                if (i18nData[lang][translationKey]) {
+                    el.placeholder = i18nData[lang][translationKey];
+                }
+            });
+
+            // 롤링 리스트 리셋 및 초기화
+            initRollingQuestions();
+
+            // 만약 결과창이 활성화된 상태라면 결과도 그에 맞게 갱신
+            const resultPanel = document.getElementById('step-result');
+            if (resultPanel.classList.contains('active')) {
+                showQuizResult();
+            }
+
+            // 버튼 텍스트 변경
+            const langBtnText = document.getElementById('lang-text');
+            langBtnText.textContent = lang === 'ko' ? 'EN' : 'KO';
+        }
+
+        // 다국어 버튼 이벤트 설정
+        const langSwitchBtn = document.getElementById('lang-switch-btn');
+        langSwitchBtn.addEventListener('click', () => {
+            const nextLang = currentLang === 'ko' ? 'en' : 'ko';
+            updatePageLanguage(nextLang);
+        });
+
+        /* Cozy Utilities: 푸터 인터랙티브 3대 편의 기능 구현 */
+        function showCozyToast(key) {
+            const toast = document.getElementById('cozy-toast');
+            const messageSpan = document.getElementById('toast-message');
+            messageSpan.textContent = i18nData[currentLang][key];
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function toggleCozyTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                themeBtn.innerHTML = '<i class="fa-regular fa-sun"></i>';
+                themeBtn.classList.add('active');
+                showCozyToast('toast-theme-dark');
+            } else {
+                themeBtn.innerHTML = '<i class="fa-regular fa-moon"></i>';
+                themeBtn.classList.remove('active');
+                showCozyToast('toast-theme-light');
+            }
+        }
+
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let noteInterval = null;
+        let whiteNoiseNode = null;
+
+        function toggleCozyAudio() {
+            const audioBtn = document.getElementById('music-toggle-btn');
+            
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            if (isAudioPlaying) {
+                if (noteInterval) clearInterval(noteInterval);
+                if (whiteNoiseNode) {
+                    try { whiteNoiseNode.stop(); } catch(e) {}
+                }
+                isAudioPlaying = false;
+                audioBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                audioBtn.classList.remove('active');
+                showCozyToast('toast-music-off');
+            } else {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                
+                playRainBackground();
+                playLofiMelody();
+                
+                isAudioPlaying = true;
+                audioBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                audioBtn.classList.add('active');
+                showCozyToast('toast-music-on');
+            }
+        }
+
+        function playRainBackground() {
+            const bufferSize = audioCtx.sampleRate * 2;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+            
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.loop = true;
+            
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+            
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            
+            whiteNoise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            whiteNoise.start();
+            whiteNoiseNode = whiteNoise;
+        }
+
+        function playLofiMelody() {
+            const lofiScale = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63]; 
+            
+            noteInterval = setInterval(() => {
+                if (!isAudioPlaying) return;
+                
+                const randomHz = lofiScale[Math.floor(Math.random() * lofiScale.length)];
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(randomHz, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.03, audioCtx.currentTime + 1.2);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 5.5);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 6.0);
+            }, 4500);
+        }
+
+        let isBookmarked = false;
+        function toggleBookmark() {
+            const bookmarkBtn = document.getElementById('bookmark-toggle-btn');
+            isBookmarked = !isBookmarked;
+            
+            if (isBookmarked) {
+                bookmarkBtn.innerHTML = '<i class="fa-solid fa-bookmark"></i>';
+                bookmarkBtn.classList.add('active');
+                showCozyToast('toast-bookmark-on');
+            } else {
+                bookmarkBtn.innerHTML = '<i class="fa-regular fa-bookmark"></i>';
+                bookmarkBtn.classList.remove('active');
+                showCozyToast('toast-bookmark-off');
+            }
+        }
+
+        function openSubModal() {
+            const modal = document.getElementById('sub-modal');
+            modal.classList.add('show');
+            document.getElementById('sub-email-input').value = '';
+        }
+
+        function closeSubModal() {
+            document.getElementById('sub-modal').classList.remove('show');
+        }
+
+        function submitSubscription() {
+            const emailInput = document.getElementById('sub-email-input').value.trim();
+            if (emailInput === '') {
+                const alertMsg = currentLang === 'ko' ? "이메일을 바르게 입력해 주세요." : "Please enter a valid email address.";
+                showToastCustom(alertMsg);
+                return;
+            }
+            
+            closeSubModal();
+            showCozyToast('toast-sub-success');
+        }
+
+        function showToastCustom(msg) {
+            const toast = document.getElementById('cozy-toast');
+            const messageSpan = document.getElementById('toast-message');
+            messageSpan.textContent = msg;
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updatePageLanguage('ko');
+        });
+    </script>
+</body>
+</html>

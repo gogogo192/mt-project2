@@ -14,27 +14,34 @@
 
     <style>
         :root {
-            --bg-warm-cream: #FDFBF7;
+            /* 웜크림 북카페 테마 */
+            --bg-warm-cream: #F9F4EB;
             --bg-card: #FAF6EE;
             --text-espresso: #2C1A11;
             --text-muted: #5C4A3E;
             --accent-forest: #1F4E37;
             --accent-forest-light: #EBF2EE;
+            --accent-bronze: #C5A880; /* 빈티지 황동색 */
+            --accent-bronze-dark: #A88B63;
             --border-color: #E6DFD3;
             --font-serif: 'Noto Serif KR', 'Playfair Display', serif;
             --font-sans: 'Noto Sans KR', sans-serif;
-            --transition-theme: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+            --transition-theme: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+            --candle-glow: rgba(197, 168, 128, 0.15);
         }
 
-        /* 아늑한 밤(다크) 모드 테마 변수 재정의 */
+        /* 아늑한 밤(다크) 모드 테마 변수 재정의: 앤티크 마호가니 목조 서재 느낌 */
         body.dark-theme {
-            --bg-warm-cream: #120A05;
-            --bg-card: #1C110A;
-            --text-espresso: #FAF6EE;
-            --text-muted: #A99F98;
-            --accent-forest: #3E8E64;
-            --accent-forest-light: #1A2E24;
-            --border-color: #322015;
+            --bg-warm-cream: #140D09;
+            --bg-card: #1E140F;
+            --text-espresso: #F5EFEB;
+            --text-muted: #A6958B;
+            --accent-forest: #4EAA78;
+            --accent-forest-light: #1B2920;
+            --accent-bronze: #D9BE9B;
+            --accent-bronze-dark: #B59B78;
+            --border-color: #36241A;
+            --candle-glow: rgba(217, 190, 155, 0.25);
         }
 
         /* 영어 모드일 때 타이포그래피 미장센 강화 */
@@ -61,12 +68,29 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             transition: var(--transition-theme);
+            
+            /* 빈티지 클래식 세로 벽지 문양 + 고유 섬유질 입체감 구현 */
+            background-image: 
+                /* 세로 스트라이프 무늬 */
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(197, 168, 128, 0.04) 49px, rgba(197, 168, 128, 0.04) 51px, transparent 51px, transparent 100px),
+                /* 종이/미세 섬유질 질감 시뮬레이션 */
+                radial-gradient(rgba(44, 26, 17, 0.015) 1px, transparent 0),
+                radial-gradient(rgba(44, 26, 17, 0.015) 1px, transparent 0);
+            background-size: 100px 100%, 8px 8px, 8px 8px;
+            background-position: 0 0, 0 0, 4px 4px;
+        }
+
+        body.dark-theme {
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(217, 190, 155, 0.02) 49px, rgba(217, 190, 155, 0.02) 51px, transparent 51px, transparent 100px),
+                radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0),
+                radial-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 0);
         }
 
         /* 공통 스타일 */
         h1, h2, h3, h4 {
             font-weight: 700;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.02em;
         }
 
         p {
@@ -83,45 +107,66 @@
         }
 
         section {
-            padding: 100px 0;
+            padding: 120px 0;
             position: relative;
             transition: var(--transition-theme);
         }
 
+        /* 머리 장식 및 꼬리 오너먼트 (Victorian Flourish) */
+        .vintage-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            color: var(--accent-bronze);
+        }
+        
+        .vintage-ornament::before,
+        .vintage-ornament::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-bronze), transparent);
+        }
+
+        /* 상단 네비게이션 - 북카페 전용 우드톤 및 황동 디테일 */
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             z-index: 100;
-            background-color: rgba(253, 251, 247, 0.9);
+            background-color: rgba(249, 244, 235, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            transition: all 0.3s ease, background-color 0.5s ease, border-color 0.5s ease;
+            border-bottom: 2px solid var(--accent-bronze);
+            transition: all 0.3s ease, background-color 0.5s ease;
         }
 
         body.dark-theme header {
-            background-color: rgba(18, 10, 5, 0.9);
+            background-color: rgba(20, 13, 9, 0.95);
         }
 
         .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
+            height: 75px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
         .logo {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-weight: 700;
             color: var(--accent-forest);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
         }
 
         .nav-right-box {
@@ -142,7 +187,25 @@
             font-family: var(--font-sans);
             font-size: 0.9rem;
             font-weight: 500;
+            position: relative;
             transition: color 0.2s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-forest);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
         }
 
         .nav-links a:hover,
@@ -150,11 +213,12 @@
             color: var(--accent-forest);
         }
 
-        /* 언어 전환 버튼 */
+        /* 언어 전환 버튼 (황동 코인 형태) */
         .lang-switch-btn {
-            background-color: var(--accent-forest-light);
-            border: 1px solid var(--border-color);
-            color: var(--accent-forest);
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-bron);
+            border-color: var(--accent-bronze);
+            color: var(--text-espresso);
             padding: 6px 14px;
             border-radius: 20px;
             font-family: var(--font-sans);
@@ -164,13 +228,14 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            box-shadow: inset 0px 1px 3px rgba(0,0,0,0.05), 0px 2px 4px rgba(44, 26, 17, 0.05);
             transition: all 0.3s ease;
         }
 
         .lang-switch-btn:hover {
-            background-color: var(--accent-forest);
-            color: #ffffff;
-            border-color: var(--accent-forest);
+            background-color: var(--accent-bronze);
+            color: var(--bg-warm-cream);
+            box-shadow: 0px 4px 10px rgba(197, 168, 128, 0.3);
         }
 
         /* 모바일 햄버거 메뉴 */
@@ -190,41 +255,62 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding-top: 120px;
-            background: radial-gradient(circle at center, rgba(31, 78, 55, 0.03) 0%, rgba(253, 251, 247, 0) 70%);
+            padding-top: 125px;
+            position: relative;
+        }
+
+        /* 촛불 연출 스탠드 데코레이션 */
+        .vintage-lamp-icon {
+            font-size: 2.2rem;
+            color: var(--accent-bronze);
+            margin-bottom: 10px;
+            animation: lightFlicker 3s infinite alternate;
+        }
+
+        @keyframes lightFlicker {
+            0%, 100% { opacity: 0.9; transform: scale(1); text-shadow: 0 0 10px rgba(197, 168, 128, 0.4); }
+            50% { opacity: 1; transform: scale(1.03); text-shadow: 0 0 20px rgba(197, 168, 128, 0.8); }
         }
 
         .hero-subtitle {
             font-size: 1.1rem;
-            color: var(--accent-forest);
+            color: var(--accent-bronze-dark);
             text-transform: uppercase;
-            letter-spacing: 0.2em;
+            letter-spacing: 0.25em;
             margin-bottom: 24px;
             font-family: var(--font-sans);
             font-weight: 600;
         }
 
         .hero-title {
-            font-size: clamp(1.8rem, 5vw, 3.25rem);
-            line-height: 1.4;
+            font-size: clamp(2rem, 5.5vw, 3.5rem);
+            line-height: 1.45;
             margin-bottom: 40px;
             color: var(--text-espresso);
             word-break: keep-all;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
             transition: var(--transition-theme);
         }
 
-        /* 흐르는 질문 연출 */
+        body.dark-theme .hero-title {
+            text-shadow: 1px 1px 15px rgba(217, 190, 155, 0.15);
+        }
+
+        /* 흐르는 질문 연출 (고풍스러운 가죽 표지 느낌 보더 장착) */
         .rolling-questions {
             max-width: 800px;
+            width: 90%;
             margin: 20px auto 50px auto;
             position: relative;
-            height: 80px;
+            height: 90px;
             overflow: hidden;
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
+            border: 3px double var(--accent-bronze);
+            background-color: var(--bg-card);
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: inset 0px 0px 15px rgba(44, 26, 17, 0.05);
             transition: var(--transition-theme);
         }
 
@@ -237,7 +323,7 @@
         }
 
         .question-item {
-            height: 80px;
+            height: 90px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -245,23 +331,23 @@
             font-style: italic;
             color: var(--accent-forest);
             font-weight: 600;
-            padding: 0 20px;
+            padding: 0 30px;
             text-align: center;
         }
 
         .hero-description {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--text-muted);
-            max-width: 650px;
+            max-width: 680px;
             margin: 0 auto 40px auto;
-            line-height: 1.8;
+            line-height: 1.9;
             text-align: center;
         }
 
         .scroll-down {
             margin-top: 20px;
             animation: bounce 2s infinite;
-            color: var(--accent-forest);
+            color: var(--accent-bronze-dark);
             text-decoration: none;
             font-family: var(--font-sans);
             font-size: 0.85rem;
@@ -272,40 +358,35 @@
             gap: 8px;
         }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-
         .intro-section {
             background-color: var(--bg-card);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
+            border-top: 2px solid var(--accent-bronze);
+            border-bottom: 2px solid var(--accent-bronze);
+            position: relative;
         }
 
         .section-header {
             text-align: center;
             max-width: 800px;
-            margin: 0 auto 70px auto;
+            margin: 0 auto 75px auto;
         }
 
         .section-tag {
             font-family: var(--font-sans);
             font-size: 0.85rem;
-            color: var(--accent-forest);
+            color: var(--accent-bronze-dark);
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.2em;
             font-weight: 700;
             margin-bottom: 16px;
             display: block;
         }
 
         .section-title {
-            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-size: clamp(1.8rem, 4.5vw, 2.6rem);
             margin-bottom: 24px;
             color: var(--text-espresso);
-            line-height: 1.35;
+            line-height: 1.4;
             transition: var(--transition-theme);
         }
 
@@ -314,18 +395,19 @@
             font-size: 1.1rem;
         }
 
-        /* 도서 갈림길 그리드 */
+        /* 도서 갈림길 그리드 (양피지 디테일 적용) */
         .room-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            gap: 32px;
             margin-top: 50px;
         }
 
         .room-card {
             background: var(--bg-warm-cream);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
+            /* 양피지 2중 프레임 장식 테두리 */
+            border: 4px double var(--accent-bronze);
+            border-radius: 8px;
             padding: 40px 30px;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.5s ease, border-color 0.5s ease;
             position: relative;
@@ -333,46 +415,57 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 480px;
+            min-height: 500px;
             cursor: pointer;
+            box-shadow: 0 4px 15px rgba(44, 26, 17, 0.05);
+        }
+
+        /* 책 모서리 금속 보강 장식 스타일 */
+        .room-card::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 15px;
+            height: 15px;
+            border-top: 2px solid var(--accent-bronze);
+            border-right: 2px solid var(--accent-bronze);
+            opacity: 0.8;
+            pointer-events: none;
         }
 
         .room-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background-color: var(--accent-forest);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s ease;
+            bottom: 6px;
+            left: 6px;
+            width: 15px;
+            height: 15px;
+            border-bottom: 2px solid var(--accent-bronze);
+            border-left: 2px solid var(--accent-bronze);
+            opacity: 0.8;
+            pointer-events: none;
         }
 
         .room-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(44, 26, 17, 0.15);
+            box-shadow: 0 20px 40px var(--candle-glow);
             border-color: var(--accent-forest);
         }
 
-        .room-card:hover::before {
-            transform: scaleX(1);
-        }
-
         .room-icon {
-            font-size: 2.5rem;
-            color: var(--accent-forest);
+            font-size: 2.6rem;
+            color: var(--accent-bronze-dark);
             margin-bottom: 30px;
-            opacity: 0.8;
+            opacity: 0.9;
             transition: var(--transition-theme);
         }
 
         .room-title {
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             margin-bottom: 16px;
             color: var(--text-espresso);
-            line-height: 1.3;
+            line-height: 1.35;
             transition: var(--transition-theme);
         }
 
@@ -382,10 +475,10 @@
             color: var(--accent-forest);
             font-weight: 600;
             background-color: var(--accent-forest-light);
-            padding: 4px 12px;
+            padding: 4px 14px;
             border-radius: 20px;
             display: inline-block;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             width: fit-content;
             transition: var(--transition-theme);
         }
@@ -396,7 +489,7 @@
             font-style: italic;
             margin-bottom: 30px;
             flex-grow: 1;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .room-btn {
@@ -411,7 +504,7 @@
             gap: 8px;
             cursor: pointer;
             padding: 0;
-            transition: gap 0.2s ease, color 0.5s ease;
+            transition: gap 0.25s ease, color 0.5s ease;
         }
 
         .room-card:hover .room-btn {
@@ -433,7 +526,7 @@
 
         .garden-tab-btn {
             background-color: transparent;
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--accent-bronze);
             padding: 12px 28px;
             border-radius: 30px;
             font-family: var(--font-sans);
@@ -452,13 +545,12 @@
             background-color: var(--accent-forest);
             border-color: var(--accent-forest);
             color: #ffffff;
-            box-shadow: 0 4px 15px rgba(31, 78, 55, 0.2);
+            box-shadow: 0 4px 15px rgba(31, 78, 55, 0.25);
         }
 
-        /* 책 상세 인터페이스 */
         .book-detail-container {
             position: relative;
-            min-height: 500px;
+            min-height: 520px;
         }
 
         .book-detail-panel {
@@ -483,7 +575,7 @@
             position: relative;
         }
 
-        /* 가상의 책 입체 디자인 */
+        /* 3D 책 시각화 입체 모델링 */
         .book-visual {
             display: flex;
             justify-content: center;
@@ -497,7 +589,7 @@
             transform-style: preserve-3d;
             transform: rotateY(-15deg);
             transition: transform 0.5s ease;
-            box-shadow: 15px 15px 30px rgba(44, 26, 17, 0.15);
+            box-shadow: 15px 15px 30px rgba(44, 26, 17, 0.2);
         }
 
         .book-3d:hover {
@@ -517,7 +609,8 @@
             padding: 30px;
             color: #ffffff;
             transform: translateZ(10px);
-            box-shadow: inset 4px 0 10px rgba(0,0,0,0.15);
+            box-shadow: inset 4px 0 10px rgba(0,0,0,0.25);
+            border: 2px solid rgba(255, 255, 255, 0.1);
         }
 
         .book-cover::after {
@@ -527,11 +620,10 @@
             left: 0;
             width: 10px;
             height: 100%;
-            background: linear-gradient(to right, rgba(0,0,0,0.15), rgba(0,0,0,0));
+            background: linear-gradient(to right, rgba(0,0,0,0.2), rgba(0,0,0,0));
             border-radius: 3px 0 0 3px;
         }
 
-        /* 책 고유 커버 테마 */
         .book-tree { background: linear-gradient(135deg, #1b4d3e, #0a251c); }
         .book-animal { background: linear-gradient(135deg, #8a2e2b, #4a1513); }
         .book-gentleman { background: linear-gradient(135deg, #1f3a52, #0d1b2a); }
@@ -557,7 +649,7 @@
             opacity: 0.9;
         }
 
-        /* 상세 정보 내용 */
+        /* 책 상세 내용 */
         .book-content {
             display: flex;
             flex-direction: column;
@@ -574,8 +666,8 @@
         }
 
         .book-main-title {
-            font-size: 2rem;
-            line-height: 1.3;
+            font-size: 2.1rem;
+            line-height: 1.35;
             color: var(--text-espresso);
             transition: var(--transition-theme);
         }
@@ -589,10 +681,12 @@
 
         .thought-point-box {
             background-color: var(--bg-card);
-            border-left: 4px solid var(--accent-forest);
+            border: 2px solid var(--accent-bronze);
+            border-left: 5px solid var(--accent-forest);
             padding: 24px;
-            border-radius: 0 12px 12px 0;
+            border-radius: 4px;
             transition: var(--transition-theme);
+            box-shadow: inset 0px 0px 10px rgba(197, 168, 128, 0.03);
         }
 
         .thought-title {
@@ -622,8 +716,8 @@
 
         .action-section {
             background-color: var(--bg-card);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
+            border-top: 2px solid var(--accent-bronze);
+            border-bottom: 2px solid var(--accent-bronze);
             overflow: hidden;
         }
 
@@ -631,10 +725,10 @@
             max-width: 800px;
             margin: 0 auto;
             background-color: var(--bg-warm-cream);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
+            border: 4px double var(--accent-bronze);
+            border-radius: 12px;
             padding: 50px 40px;
-            box-shadow: 0 10px 30px rgba(44, 26, 17, 0.03);
+            box-shadow: 0 10px 30px rgba(44, 26, 17, 0.05);
             position: relative;
             transition: var(--transition-theme);
         }
@@ -646,11 +740,6 @@
         .quiz-step.active {
             display: block;
             animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .quiz-progress {
@@ -701,9 +790,9 @@
 
         .quiz-option-btn {
             background-color: var(--bg-warm-cream);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--accent-bronze);
             padding: 20px 24px;
-            border-radius: 12px;
+            border-radius: 8px;
             text-align: left;
             font-family: var(--font-serif);
             font-size: 1rem;
@@ -713,6 +802,7 @@
             display: flex;
             align-items: center;
             gap: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
         }
 
         .quiz-option-btn:hover {
@@ -770,8 +860,8 @@
 
         .recommended-book-box {
             background-color: var(--accent-forest-light);
-            border: 1px solid rgba(31, 78, 55, 0.15);
-            border-radius: 16px;
+            border: 2px solid var(--accent-bronze);
+            border-radius: 12px;
             padding: 30px;
             max-width: 500px;
             margin: 0 auto 40px auto;
@@ -827,7 +917,7 @@
             background-color: var(--text-espresso);
             color: var(--bg-warm-cream);
             padding: 80px 0 40px 0;
-            border-top: 2px solid var(--accent-forest);
+            border-top: 4px solid var(--accent-bronze);
             transition: var(--transition-theme);
         }
 
@@ -852,7 +942,6 @@
             margin-bottom: 24px;
         }
 
-        /* 푸터 인터랙션 전용 토글형 버튼 디자인 */
         .footer-socials {
             display: flex;
             gap: 16px;
@@ -978,9 +1067,9 @@
 
         .modal-content {
             background-color: var(--bg-warm-cream);
-            border: 1px solid var(--border-color);
+            border: 3px double var(--accent-bronze);
             padding: 40px;
-            border-radius: 20px;
+            border-radius: 12px;
             max-width: 450px;
             width: 90%;
             text-align: center;
@@ -1029,7 +1118,7 @@
             width: 100%;
             padding: 14px 20px;
             border-radius: 30px;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--accent-bronze);
             background-color: var(--bg-card);
             color: var(--text-espresso);
             font-family: var(--font-sans);
@@ -1099,7 +1188,7 @@
             .nav-links {
                 display: none;
                 position: absolute;
-                top: 70px;
+                top: 75px;
                 left: 0;
                 width: 100%;
                 background-color: var(--bg-warm-cream);
@@ -1151,6 +1240,11 @@
 
     <section class="hero" id="home">
         <div class="container">
+            <!-- 촛불/조명 데코레이션 아이콘 -->
+            <div class="vintage-lamp-icon">
+                <i class="fa-solid fa-candle-holder"></i>
+            </div>
+            
             <span class="hero-subtitle" data-i18n="hero-subtitle">Boutique Literary Archive</span>
             <h1 class="hero-title" data-i18n="hero-title">상상과 풍자, 그리고 품격으로 채워진<br>나만의 문학 서재</h1>
             
@@ -1177,6 +1271,9 @@
             <div class="section-header">
                 <span class="section-tag" data-i18n="about-tag">About the Salon</span>
                 <h2 class="section-title" data-i18n="about-title">책을 덮은 뒤 비로소 시작되는<br>진짜 독서의 시간</h2>
+                <div class="vintage-ornament">
+                    <i class="fa-solid fa-paperclip"></i>
+                </div>
                 <p class="section-desc" data-i18n="about-desc">
                     우리는 정답을 주는 책보다, 가슴 설레는 '질문'을 남기는 소설을 좋아합니다. 복잡하고 지루한 일상에서 벗어나, 당신의 호기심과 상상을 일깨울 사색의 공간으로 당신을 초대합니다.
                 </p>
@@ -1193,7 +1290,7 @@
             </div>
 
             <div class="room-grid">
-                <!-- 상상력의 방 (갈림길에서는 정원 영역으로 부드럽게 자동 스크롤시킵니다) -->
+                <!-- 상상력의 방 -->
                 <div class="room-card" onclick="switchGardenTab('tree', true)">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
@@ -1237,7 +1334,7 @@
                 <p class="section-desc" data-i18n="garden-desc">이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.</p>
             </div>
 
-            <!-- 정원 전환 탭 (탭 자체를 누를 때는 화면 점프 스크롤이 발생하지 않아 편안합니다) -->
+            <!-- 정원 전환 탭 -->
             <div class="garden-tab-nav">
                 <button class="garden-tab-btn active" onclick="switchGardenTab('tree', false)" id="tab-tree" data-i18n="tab-tree">상상력의 방 (나무)</button>
                 <button class="garden-tab-btn" onclick="switchGardenTab('animal', false)" id="tab-animal" data-i18n="tab-animal">풍자의 방 (동물농장)</button>
@@ -1592,7 +1689,7 @@
                 "footer-prog3": "개인 맞춤형 추천 구독",
                 "footer-copyright": "© 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다.",
                 
-                // 새로운 다국어 리소스 추가
+                // 감성 전용 다국어 리소스
                 "toast-theme-dark": "서재에 아늑한 밤이 찾아왔습니다. (Espresso Night)",
                 "toast-theme-light": "서재에 따스한 아침 햇살이 비춥니다. (Warm Cream Day)",
                 "toast-music-on": "서재에 포근한 빗소리와 lofi 피아노 선율이 연주됩니다.",
@@ -1692,7 +1789,7 @@
                 "footer-prog3": "Custom Subscription",
                 "footer-copyright": "© 2026 My Literary Study. All rights reserved. Designed for intellectual tranquility.",
                 
-                // 영문 새로운 리소스
+                // 영문 감성 전용 리소스
                 "toast-theme-dark": "A quiet, cozy night falls upon the study. (Espresso Night)",
                 "toast-theme-light": "Warm, sunny morning light returns. (Warm Cream Day)",
                 "toast-music-on": "Playing gentle procedural rain sounds & lofi ambient piano.",
@@ -1730,10 +1827,10 @@
 
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
-                header.style.backgroundColor = 'rgba(253, 251, 247, 0.98)';
+                header.style.backgroundColor = 'rgba(249, 244, 235, 0.98)';
                 header.style.boxShadow = '0 4px 20px rgba(44, 26, 17, 0.04)';
             } else {
-                header.style.backgroundColor = 'rgba(253, 251, 247, 0.9)';
+                header.style.backgroundColor = 'rgba(249, 244, 235, 0.9)';
                 header.style.boxShadow = 'none';
             }
 
@@ -1796,11 +1893,11 @@
 
             intervalId = setInterval(() => {
                 questionIndex = (questionIndex + 1) % questions.length;
-                track.style.transform = `translateY(-${questionIndex * 80}px)`;
+                track.style.transform = `translateY(-${questionIndex * 90}px)`; // 흐르는 90px 간격 대응
             }, 4000);
         }
 
-        // 사색의 정원 탭 전환 기능 (두번째 파라미터로 불필요한 스크롤 방지 추가)
+        // 사색의 정원 탭 전환 기능
         function switchGardenTab(tabName, shouldScroll = false) {
             // 모든 탭 해제
             document.querySelectorAll('.garden-tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -1947,11 +2044,7 @@
             updatePageLanguage(nextLang);
         });
 
-        /* ----------------------------------------------------
-           Cozy Utilities : 푸터 인터랙티브 3대 편의 기능 구현
-           ---------------------------------------------------- */
-        
-        // 1. 감성 토스트 메시지 띄우기 함수
+        /* Cozy Utilities: 푸터 인터랙티브 3대 편의 기능 구현 */
         function showCozyToast(key) {
             const toast = document.getElementById('cozy-toast');
             const messageSpan = document.getElementById('toast-message');
@@ -1963,7 +2056,6 @@
             }, 3000);
         }
 
-        // 2. 조명 토글 (Cozy Night / Morning Mode)
         function toggleCozyTheme() {
             const body = document.body;
             const themeBtn = document.getElementById('theme-toggle-btn');
@@ -1981,7 +2073,6 @@
             }
         }
 
-        // 3. 서재 음악 토글 (Procedural Web Audio Engine)
         let audioCtx = null;
         let isAudioPlaying = false;
         let noteInterval = null;
@@ -1995,7 +2086,6 @@
             }
             
             if (isAudioPlaying) {
-                // 음악 정지
                 if (noteInterval) clearInterval(noteInterval);
                 if (whiteNoiseNode) {
                     try { whiteNoiseNode.stop(); } catch(e) {}
@@ -2005,7 +2095,6 @@
                 audioBtn.classList.remove('active');
                 showCozyToast('toast-music-off');
             } else {
-                // 음악 재생 시작
                 if (audioCtx.state === 'suspended') {
                     audioCtx.resume();
                 }
@@ -2015,12 +2104,12 @@
                 
                 isAudioPlaying = true;
                 audioBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                audioBtn.classList.add('add');
                 audioBtn.classList.add('active');
                 showCozyToast('toast-music-on');
             }
         }
 
-        // 백색소음 합성 (우산 위 부드러운 빗소리 시뮬레이션)
         function playRainBackground() {
             const bufferSize = audioCtx.sampleRate * 2;
             const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
@@ -2034,13 +2123,12 @@
             whiteNoise.buffer = noiseBuffer;
             whiteNoise.loop = true;
             
-            // 빗소리 느낌을 주기 위해 주파수 밴드 필터링 적용
             const filter = audioCtx.createBiquadFilter();
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(320, audioCtx.currentTime);
             
             const gain = audioCtx.createGain();
-            gain.gain.setValueAtTime(0.06, audioCtx.currentTime); // 매우 고요하고 잔잔한 세기
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
             
             whiteNoise.connect(filter);
             filter.connect(gain);
@@ -2050,9 +2138,7 @@
             whiteNoiseNode = whiteNoise;
         }
 
-        // 포근한 Lofi 벨 사운드 멜로디 생성기
         function playLofiMelody() {
-            // 따뜻한 펜타토닉 마이너 스케일 음역대
             const lofiScale = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63]; 
             
             noteInterval = setInterval(() => {
@@ -2063,11 +2149,10 @@
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 
-                osc.type = 'sine'; // 가장 아늑하고 깨끗한 톤의 삼각파형 배음
+                osc.type = 'sine';
                 osc.frequency.setValueAtTime(randomHz, audioCtx.currentTime);
                 
                 gain.gain.setValueAtTime(0, audioCtx.currentTime);
-                // 어택은 아주 부드럽고 디케이는 수채화처럼 흘러가게 ramp 적용
                 gain.gain.linearRampToValueAtTime(0.03, audioCtx.currentTime + 1.2);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 5.5);
                 
@@ -2076,10 +2161,9 @@
                 
                 osc.start();
                 osc.stop(audioCtx.currentTime + 6.0);
-            }, 4500); // 4.5초마다 아늑한 화음이 퍼짐
+            }, 4500);
         }
 
-        // 4. 책갈피 토글
         let isBookmarked = false;
         function toggleBookmark() {
             const bookmarkBtn = document.getElementById('bookmark-toggle-btn');
@@ -2096,7 +2180,6 @@
             }
         }
 
-        // 5. 모달 제어 시스템
         function openSubModal() {
             const modal = document.getElementById('sub-modal');
             modal.classList.add('show');
@@ -2119,7 +2202,6 @@
             showCozyToast('toast-sub-success');
         }
 
-        // 유연한 범용 토스트 노티파이어
         function showToastCustom(msg) {
             const toast = document.getElementById('cozy-toast');
             const messageSpan = document.getElementById('toast-message');
@@ -2131,7 +2213,6 @@
             }, 3000);
         }
 
-        // 웹사이트 초기 로드 시 한글 버전으로 첫 로딩 실행
         window.addEventListener('DOMContentLoaded', () => {
             updatePageLanguage('ko');
         });

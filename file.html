@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* CSS 변수 설정: 기획서 브랜드 컬러 팔레트 반영 */
         :root {
             --bg-warm-cream: #FDFBF7;
             --bg-card: #FAF6EE;
@@ -74,7 +73,6 @@
             position: relative;
         }
 
-        /* 상단 네비게이션 */
         header {
             position: fixed;
             top: 0;
@@ -166,7 +164,6 @@
             cursor: pointer;
         }
 
-        /* [도입: 질문의 숲] 히어로 섹션 */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -231,12 +228,14 @@
             text-align: center;
         }
 
+        /* 설명글 가운데 정렬 수정한 부분 */
         .hero-description {
             font-size: 1.1rem;
             color: var(--text-muted);
             max-width: 650px;
-            margin-bottom: 40px;
+            margin: 0 auto 40px auto; /* 좌우 마진을 auto로 설정하여 박스 자체를 가운데로 정렬 */
             line-height: 1.8;
+            text-align: center;
         }
 
         .scroll-down {
@@ -259,7 +258,6 @@
             60% { transform: translateY(-5px); }
         }
 
-        /* [전개: 세 개의 갈림길] 소개 및 핵심 방 */
         .intro-section {
             background-color: var(--bg-card);
             border-top: 1px solid var(--border-color);
@@ -397,7 +395,6 @@
             gap: 15px;
         }
 
-        /* [심화: 사색의 정원] 책 상세 및 사색 포인트 */
         .garden-section {
             background-color: var(--bg-warm-cream);
         }
@@ -594,7 +591,6 @@
             color: var(--text-muted);
         }
 
-        /* [결말: 나만의 첫 페이지] 취향 테스트 & 마음에 남는 질문 추천 */
         .action-section {
             background-color: var(--bg-card);
             border-top: 1px solid var(--border-color);
@@ -790,7 +786,6 @@
             box-shadow: 0 6px 20px rgba(31, 78, 55, 0.3);
         }
 
-        /* 웅장한 가상의 푸터 */
         footer {
             background-color: var(--text-espresso);
             color: var(--bg-warm-cream);
@@ -934,7 +929,6 @@
 </head>
 <body>
 
-    <!-- 상단 헤더 영역 -->
     <header id="header">
         <div class="nav-container">
             <a href="#" class="logo">
@@ -961,7 +955,6 @@
         </div>
     </header>
 
-    <!-- [도입: 질문의 숲] 히어로 섹션 -->
     <section class="hero" id="home">
         <div class="container">
             <span class="hero-subtitle" data-i18n="hero-subtitle">Boutique Literary Archive</span>
@@ -985,7 +978,6 @@
         </div>
     </section>
 
-    <!-- 소개 섹션 (사색과 질문 던지기 배경) -->
     <section class="intro-section" id="about">
         <div class="container">
             <div class="section-header">
@@ -998,7 +990,6 @@
         </div>
     </section>
 
-    <!-- [전개: 세 개의 갈림길] 도서 소개 룸 카드 카드 -->
     <section class="rooms-section" id="rooms">
         <div class="container">
             <div class="section-header">
@@ -1044,7 +1035,6 @@
         </div>
     </section>
 
-    <!-- [심화: 사색의 정원] 상세 도서 및 사색 박스 -->
     <section class="garden-section" id="garden">
         <div class="container">
             <div class="section-header">
@@ -1075,6 +1065,7 @@
                         </div>
                     </div>
                     <div class="book-content">
+                        <!-- 배지에 data-i18n 추가하여 다국어 번역 반영 -->
                         <span class="book-badge" data-i18n="book1-badge"># 기발함 # 경계의 파괴 # 유쾌한성찰</span>
                         <h3 class="book-main-title" data-i18n="book1-main-title">상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다</h3>
                         <p class="book-main-desc" data-i18n="book1-main-desc">
@@ -1102,6 +1093,7 @@
                         </div>
                     </div>
                     <div class="book-content">
+                        <!-- 배지에 data-i18n 추가하여 다국어 번역 반영 -->
                         <span class="book-badge" data-i18n="book2-badge"># 날카로운풍자 # 현실직시 # 자유의본질</span>
                         <h3 class="book-main-title" data-i18n="book2-main-title">모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다</h3>
                         <p class="book-main-desc" data-i18n="book2-main-desc">
@@ -1129,6 +1121,7 @@
                         </div>
                     </div>
                     <div class="book-content">
+                        <!-- 배지에 data-i18n 추가하여 다국어 번역 반영 -->
                         <span class="book-badge" data-i18n="book3-badge"># 품격있는철학 # 낭만주의 # 고난속의빛</span>
                         <h3 class="book-main-title" data-i18n="book3-main-title">환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다</h3>
                         <p class="book-main-desc" data-i18n="book3-main-desc">
@@ -1148,7 +1141,6 @@
         </div>
     </section>
 
-    <!-- [결말: 나만의 첫 페이지] 독서 취향 큐레이션 테스트 (CTA) -->
     <section class="action-section" id="quiz">
         <div class="container">
             <div class="section-header">
@@ -1254,7 +1246,6 @@
         </div>
     </section>
 
-    <!-- 푸터 영역 -->
     <footer>
         <div class="container">
             <div class="footer-grid">
@@ -1292,7 +1283,6 @@
         </div>
     </footer>
 
-    <!-- 자바스크립트 인터랙션 및 로직 -->
     <script>
         // 다국어 딕셔너리 리소스
         const i18nData = {
@@ -1430,7 +1420,7 @@
                 "book1-main-desc": "A brilliant collection of short stories showcasing Werber's unparalleled imagination. What if your lifespan was constantly shown as a number over your eyes? What if the Earth was just an experimental box inside a giant's library?",
                 "thought-title-text": "Today's Contemplative Question",
                 "book1-thought-q": "“What if there's a 'Human Breeding Simulator' played by apprentice gods?”",
-                "book1-thought-desc": "The witty setup that our major struggles are just a slip of the hand by an amateur god offers an unexpected sense of comfort and a new lens to view our lives.",
+                "book1-thought-desc": "The witty setup that our major struggles are just a slip of the hand by an amateur god offers an unexpected sense of comfort and a brand-new lens to view our lives.",
                 "book2-badge": "# SharpSatire # RealityCheck # EssenceOfFreedom",
                 "book2-main-title": "All animals are equal,<br>but some animals are more equal than others",
                 "book2-main-desc": "A world-renowned political fable following the animals' rebellion against their oppressive master. As the elite pigs gradually corrupt and tighten their grip, Orwell dissects the grim hypocrisy of absolute power.",
@@ -1489,7 +1479,6 @@
         // 현재 선택된 언어 상태 ('ko' 또는 'en')
         let currentLang = 'ko';
 
-        // 1. 헤더 스크롤 반응 및 모바일 햄버거 토글
         const header = document.getElementById('header');
         const menuToggle = document.getElementById('menu-toggle');
         const navLinks = document.getElementById('nav-links');
@@ -1540,7 +1529,6 @@
             });
         });
 
-        // 2. 도입부 기묘한 질문 흐르는 롤링 루프 설계
         let questionIndex = 0;
         const track = document.getElementById('question-track');
         let intervalId = null;
@@ -1568,7 +1556,6 @@
             }, 4000);
         }
 
-        // 3. 심화: 사색의 정원 탭 전환 시스템
         function switchGardenTab(tabName) {
             // 모든 탭 해제
             document.querySelectorAll('.garden-tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -1587,7 +1574,6 @@
             });
         }
 
-        // 4. 결말: 취향 테스트 (다국어 결과 적용)
         const userAnswers = [];
         
         function nextQuizStep(currentStep, answer) {
@@ -1673,7 +1659,6 @@
             document.getElementById('step-1').classList.add('active');
         }
 
-        // 5. 다국어 업데이트 함수
         function updatePageLanguage(lang) {
             currentLang = lang;
             document.documentElement.setAttribute('lang', lang);
@@ -1701,7 +1686,7 @@
             langBtnText.textContent = lang === 'ko' ? 'EN' : 'KO';
         }
 
-        // 6. 다국어 버튼 이벤트 설정
+        // 다국어 버튼 이벤트 설정
         const langSwitchBtn = document.getElementById('lang-switch-btn');
         langSwitchBtn.addEventListener('click', () => {
             const nextLang = currentLang === 'ko' ? 'en' : 'ko';

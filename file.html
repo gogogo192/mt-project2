@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재</title>
-    <!-- 구글 폰트: Noto Serif KR (명조), Noto Sans KR (고딕, 보조용) -->
+    <!-- 구글 폰트: Noto Serif KR (명조), Noto Sans KR (고딕, 보조용), Playfair Display (영문 감성 명조) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
     <!-- 아이콘 폰트 FontAwesome (장식용) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,8 +22,13 @@
             --accent-forest: #1F4E37;
             --accent-forest-light: #EBF2EE;
             --border-color: #E6DFD3;
-            --font-serif: 'Noto Serif KR', serif;
+            --font-serif: 'Noto Serif KR', 'Playfair Display', serif;
             --font-sans: 'Noto Sans KR', sans-serif;
+        }
+
+        /* 영어 모드일 때 타이포그래피 미장센 강화 */
+        html[lang="en"] {
+            --font-serif: 'Playfair Display', 'Noto Serif KR', serif;
         }
 
         /* 기본 초기화 */
@@ -93,13 +98,19 @@
         }
 
         .logo {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--accent-forest);
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 8px;
+        }
+
+        .nav-right-box {
+            display: flex;
+            align-items: center;
+            gap: 24px;
         }
 
         .nav-links {
@@ -120,6 +131,29 @@
         .nav-links a:hover,
         .nav-links a.active {
             color: var(--accent-forest);
+        }
+
+        /* 언어 전환 버튼 */
+        .lang-switch-btn {
+            background-color: var(--accent-forest-light);
+            border: 1px solid var(--border-color);
+            color: var(--accent-forest);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch-btn:hover {
+            background-color: var(--accent-forest);
+            color: #ffffff;
+            border-color: var(--accent-forest);
         }
 
         /* 모바일 햄버거 메뉴 */
@@ -155,7 +189,7 @@
         }
 
         .hero-title {
-            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-size: clamp(1.8rem, 5vw, 3.25rem);
             line-height: 1.4;
             margin-bottom: 40px;
             color: var(--text-espresso);
@@ -164,7 +198,7 @@
 
         /* 흐르는 질문 연출 */
         .rolling-questions {
-            max-width: 700px;
+            max-width: 800px;
             margin: 20px auto 50px auto;
             position: relative;
             height: 80px;
@@ -189,17 +223,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(1rem, 3vw, 1.35rem);
+            font-size: clamp(0.95rem, 3vw, 1.25rem);
             font-style: italic;
             color: var(--accent-forest);
             font-weight: 600;
             padding: 0 20px;
+            text-align: center;
         }
 
         .hero-description {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 650px;
             margin-bottom: 40px;
             line-height: 1.8;
         }
@@ -233,7 +268,7 @@
 
         .section-header {
             text-align: center;
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto 70px auto;
         }
 
@@ -249,9 +284,10 @@
         }
 
         .section-title {
-            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
             margin-bottom: 24px;
             color: var(--text-espresso);
+            line-height: 1.35;
         }
 
         .section-desc {
@@ -313,9 +349,10 @@
         }
 
         .room-title {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             margin-bottom: 16px;
             color: var(--text-espresso);
+            line-height: 1.3;
         }
 
         .room-book-info {
@@ -337,6 +374,7 @@
             font-style: italic;
             margin-bottom: 30px;
             flex-grow: 1;
+            line-height: 1.6;
         }
 
         .room-btn {
@@ -866,6 +904,9 @@
             section {
                 padding: 70px 0;
             }
+            .nav-right-box {
+                gap: 12px;
+            }
             .nav-links {
                 display: none;
                 position: absolute;
@@ -898,42 +939,47 @@
         <div class="nav-container">
             <a href="#" class="logo">
                 <i class="fa-solid fa-feather-pointed"></i>
-                <span>나만의 문학 서재</span>
+                <span data-i18n="logo">나만의 문학 서재</span>
             </a>
-            <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#" class="active">홈</a></li>
-                <li><a href="#about">서재의 의미</a></li>
-                <li><a href="#rooms">세 개의 갈림길</a></li>
-                <li><a href="#garden">사색의 정원</a></li>
-                <li><a href="#quiz">나만의 첫 페이지</a></li>
-            </ul>
+            <div class="nav-right-box">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#" class="active" data-i18n="nav-home">홈</a></li>
+                    <li><a href="#about" data-i18n="nav-about">서재의 의미</a></li>
+                    <li><a href="#rooms" data-i18n="nav-rooms">세 개의 갈림길</a></li>
+                    <li><a href="#garden" data-i18n="nav-garden">사색의 정원</a></li>
+                    <li><a href="#quiz" data-i18n="nav-quiz">나만의 첫 페이지</a></li>
+                </ul>
+                <!-- 다국어 토글 버튼 -->
+                <button class="lang-switch-btn" id="lang-switch-btn">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span id="lang-text">EN</span>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- [도입: 질문의 숲] 히어로 섹션 -->
     <section class="hero" id="home">
         <div class="container">
-            <span class="hero-subtitle">Boutique Literary Archive</span>
-            <h1 class="hero-title">상상과 풍자, 그리고 품격으로 채워진<br>나만의 문학 서재</h1>
+            <span class="hero-subtitle" data-i18n="hero-subtitle">Boutique Literary Archive</span>
+            <h1 class="hero-title" data-i18n="hero-title">상상과 풍자, 그리고 품격으로 채워진<br>나만의 문학 서재</h1>
             
             <!-- 기묘한 질문 흐름 연출 -->
             <div class="rolling-questions">
                 <div class="question-track" id="question-track">
-                    <div class="question-item">“만약 신이 세상을 만든 연습생이라면?”</div>
-                    <div class="question-item">“우리는 정말로 진정한 자유를 누리고 있는가?”</div>
-                    <div class="question-item">“모든 것을 빼앗긴 극한의 상황에서 품격을 지킬 수 있을까?”</div>
+                    <!-- 스크립트에서 다국어 데이터를 기반으로 동적 생성됩니다 -->
                 </div>
             </div>
 
-            <p class="hero-description">
+            <p class="hero-description" data-i18n="hero-description">
                 어려운 비평이나 따분한 요약을 넘어서서, 오롯이 한 문장의 질문이 마음에 던지는 파장을 따라가 보세요. 가볍고 흥미로운 사색에서 당신의 진짜 문학적 취향이 시작됩니다.
             </p>
 
             <a href="#about" class="scroll-down">
-                <span>사색 여행 시작하기</span>
+                <span data-i18n="hero-scroll">사색 여행 시작하기</span>
                 <i class="fa-solid fa-chevron-down"></i>
             </a>
         </div>
@@ -943,9 +989,9 @@
     <section class="intro-section" id="about">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">About the Salon</span>
-                <h2 class="section-title">책을 덮은 뒤 비로소 시작되는<br>진짜 독서의 시간</h2>
-                <p class="section-desc">
+                <span class="section-tag" data-i18n="about-tag">About the Salon</span>
+                <h2 class="section-title" data-i18n="about-title">책을 덮은 뒤 비로소 시작되는<br>진짜 독서의 시간</h2>
+                <p class="section-desc" data-i18n="about-desc">
                     우리는 정답을 주는 책보다, 가슴 설레는 '질문'을 남기는 소설을 좋아합니다. 복잡하고 지루한 일상에서 벗어나, 당신의 호기심과 상상을 일깨울 사색의 공간으로 당신을 초대합니다.
                 </p>
             </div>
@@ -956,9 +1002,9 @@
     <section class="rooms-section" id="rooms">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Three Paths</span>
-                <h2 class="section-title">당신의 영혼이 끌리는<br>세 개의 갈림길</h2>
-                <p class="section-desc">지적 갈증을 자극하는 세 가지 정체성 중에서 지금 당신의 호기심을 이끄는 문을 두드려보세요.</p>
+                <span class="section-tag" data-i18n="rooms-tag">Three Paths</span>
+                <h2 class="section-title" data-i18n="rooms-title">당신의 영혼이 끌리는<br>세 개의 갈림길</h2>
+                <p class="section-desc" data-i18n="rooms-desc">지적 갈증을 자극하는 세 가지 정체성 중에서 지금 당신의 호기심을 이끄는 문을 두드려보세요.</p>
             </div>
 
             <div class="room-grid">
@@ -966,33 +1012,33 @@
                 <div class="room-card" onclick="switchGardenTab('tree')">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                        <span class="room-book-info">상상력의 방 : 《나무》</span>
-                        <h3 class="room-title">기발한 상상과 뒤집힌 우화</h3>
-                        <p class="room-quote">"인간의 상식과 경계를 허무는 꼬마 신들의 세상, 그리고 우리 인생의 또 다른 이면을 관찰하다."</p>
+                        <span class="room-book-info" data-i18n="room1-info">상상력의 방 : 《나무》</span>
+                        <h3 class="room-title" data-i18n="room1-title">기발한 상상과 뒤집힌 우화</h3>
+                        <p class="room-quote" data-i18n="room1-quote">"인간의 상식과 경계를 허무는 꼬마 신들의 세상, 그리고 우리 인생의 또 다른 이면을 관찰하다."</p>
                     </div>
-                    <button class="room-btn">사색의 정원으로 입장 <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="room-btn"><span data-i18n="room-btn-text">사색의 정원으로 입장</span> <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
 
                 <!-- 풍자의 방 -->
                 <div class="room-card" onclick="switchGardenTab('animal')">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-masks-theater"></i></div>
-                        <span class="room-book-info">풍자의 방 : 《동물농장》</span>
-                        <h3 class="room-title">이면을 꿰뚫는 날카로운 풍자</h3>
-                        <p class="room-quote">"동물들의 반란 뒤에 감춰진 무서운 진실. 우리는 과연 누구를 위해 일하고, 얼마나 자유로운가?"</p>
+                        <span class="room-book-info" data-i18n="room2-info">풍자의 방 : 《동물농장》</span>
+                        <h3 class="room-title" data-i18n="room2-title">이면을 꿰뚫는 날카로운 풍자</h3>
+                        <p class="room-quote" data-i18n="room2-quote">"동물들의 반란 뒤에 감춰진 무서운 진실. 우리는 과연 누구를 위해 일하고, 얼마나 자유로운가?"</p>
                     </div>
-                    <button class="room-btn">사색의 정원으로 입장 <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="room-btn"><span data-i18n="room-btn-text">사색의 정원으로 입장</span> <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
 
                 <!-- 품격의 방 -->
                 <div class="room-card" onclick="switchGardenTab('gentleman')">
                     <div>
                         <div class="room-icon"><i class="fa-solid fa-glass-water-droplet"></i></div>
-                        <span class="room-book-info">품격의 방 : 《모스크바의 신사》</span>
-                        <h3 class="room-title">어두운 날 피어나는 삶의 품위</h3>
-                        <p class="room-quote">"호텔이라는 감옥 안에서 낭만과 지혜로 자신만의 제국을 일구어낸 한 지식인의 위엄."</p>
+                        <span class="room-book-info" data-i18n="room3-info">품격의 방 : 《모스크바의 신사》</span>
+                        <h3 class="room-title" data-i18n="room3-title">어두운 날 피어나는 삶의 품위</h3>
+                        <p class="room-quote" data-i18n="room3-quote">"호텔이라는 감옥 안에서 낭만과 지혜로 자신만의 제국을 일구어낸 한 지식인의 위엄."</p>
                     </div>
-                    <button class="room-btn">사색의 정원으로 입장 <i class="fa-solid fa-arrow-right"></i></button>
+                    <button class="room-btn"><span data-i18n="room-btn-text">사색의 정원으로 입장</span> <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
             </div>
         </div>
@@ -1002,16 +1048,16 @@
     <section class="garden-section" id="garden">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Garden of Contemplation</span>
-                <h2 class="section-title">사색의 정원에 머물다</h2>
-                <p class="section-desc">이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.</p>
+                <span class="section-tag" data-i18n="garden-tag">Garden of Contemplation</span>
+                <h2 class="section-title" data-i18n="garden-title">사색의 정원에 머물다</h2>
+                <p class="section-desc" data-i18n="garden-desc">이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.</p>
             </div>
 
             <!-- 정원 전환 탭 -->
             <div class="garden-tab-nav">
-                <button class="garden-tab-btn active" onclick="switchGardenTab('tree')" id="tab-tree">상상력의 방 (나무)</button>
-                <button class="garden-tab-btn" onclick="switchGardenTab('animal')" id="tab-animal">풍자의 방 (동물농장)</button>
-                <button class="garden-tab-btn" onclick="switchGardenTab('gentleman')" id="tab-gentleman">품격의 방 (모스크바의 신사)</button>
+                <button class="garden-tab-btn active" onclick="switchGardenTab('tree')" id="tab-tree" data-i18n="tab-tree">상상력의 방 (나무)</button>
+                <button class="garden-tab-btn" onclick="switchGardenTab('animal')" id="tab-animal" data-i18n="tab-animal">풍자의 방 (동물농장)</button>
+                <button class="garden-tab-btn" onclick="switchGardenTab('gentleman')" id="tab-gentleman" data-i18n="tab-gentleman">품격의 방 (모스크바의 신사)</button>
             </div>
 
             <!-- 정원 세부 컨텐츠 컨테이너 -->
@@ -1022,24 +1068,24 @@
                     <div class="book-visual">
                         <div class="book-3d">
                             <div class="book-cover book-tree">
-                                <span class="book-cover-tag">베스트셀러</span>
-                                <h3 class="book-cover-title">나무</h3>
-                                <span class="book-cover-author">베르나르 베르베르</span>
+                                <span class="book-cover-tag" data-i18n="cover-tag-bestseller">베스트셀러</span>
+                                <h3 class="book-cover-title" data-i18n="cover-title-tree">나무</h3>
+                                <span class="book-cover-author" data-i18n="cover-author-tree">베르나르 베르베르</span>
                             </div>
                         </div>
                     </div>
                     <div class="book-content">
-                        <span class="book-badge"># 기발함 # 경계의 파괴 # 유쾌한성찰</span>
-                        <h3 class="book-main-title">상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다</h3>
-                        <p class="book-main-desc">
+                        <span class="book-badge" data-i18n="book1-badge"># 기발함 # 경계의 파괴 # 유쾌한성찰</span>
+                        <h3 class="book-main-title" data-i18n="book1-main-title">상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다</h3>
+                        <p class="book-main-desc" data-i18n="book1-main-desc">
                             베르베르 특유의 천재적인 상상력이 극대화된 우화집입니다. 내일 아침 갑자기 수명이 숫자로 눈앞에 표시된다면, 혹은 거인들의 서재에 놓인 인간들의 상자가 지구라면? 당연한 세계를 깨고 나오는 지적 즐거움을 안겨줍니다.
                         </p>
                         <div class="thought-point-box">
                             <div class="thought-title">
-                                <i class="fa-regular fa-comment-dots"></i> 오늘의 사색 질문
+                                <i class="fa-regular fa-comment-dots"></i> <span data-i18n="thought-title-text">오늘의 사색 질문</span>
                             </div>
-                            <div class="thought-question">“만약 신들의 세계에 우리가 배우는 ‘인간 육성 시뮬레이션’이 있다면?”</div>
-                            <p class="thought-desc">우리의 시련과 극적인 삶이 사실은 초보 신의 서툰 조작 실수였다는 유쾌하고도 기묘한 설정은, 되레 오늘을 견디는 우리에게 위로와 새로운 시선을 선물합니다.</p>
+                            <div class="thought-question" data-i18n="book1-thought-q">“만약 신들의 세계에 우리가 배우는 ‘인간 육성 시뮬레이션’이 있다면?”</div>
+                            <p class="thought-desc" data-i18n="book1-thought-desc">우리의 시련과 극적인 삶이 사실은 초보 신의 서툰 조작 실수였다는 유쾌하고도 기묘한 설정은, 되레 오늘을 견디는 우리에게 위로와 새로운 시선을 선물합니다.</p>
                         </div>
                     </div>
                 </div>
@@ -1049,24 +1095,24 @@
                     <div class="book-visual">
                         <div class="book-3d">
                             <div class="book-cover book-animal">
-                                <span class="book-cover-tag">세기의 명작</span>
-                                <h3 class="book-cover-title">동물농장</h3>
-                                <span class="book-cover-author">조지 오웰</span>
+                                <span class="book-cover-tag" data-i18n="cover-tag-classic">세기의 명작</span>
+                                <h3 class="book-cover-title" data-i18n="cover-title-animal">동물농장</h3>
+                                <span class="book-cover-author" data-i18n="cover-author-animal">조지 오웰</span>
                             </div>
                         </div>
                     </div>
                     <div class="book-content">
-                        <span class="book-badge"># 날카로운풍자 # 현실직시 # 자유의본질</span>
-                        <h3 class="book-main-title">모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다</h3>
-                        <p class="book-main-desc">
+                        <span class="book-badge" data-i18n="book2-badge"># 날카로운풍자 # 현실직시 # 자유의본질</span>
+                        <h3 class="book-main-title" data-i18n="book2-main-title">모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다</h3>
+                        <p class="book-main-desc" data-i18n="book2-main-desc">
                             농장주의 폭정에 맞서 혁명을 일으킨 동물들의 우화입니다. 그러나 권력을 쥔 돼지들이 점차 부패하고 감시 체제를 공고히 하는 과정을 통해, 인류 역사 속 독재와 권력의 오만이 지닌 위선을 날카롭게 도려냅니다.
                         </p>
                         <div class="thought-point-box">
                             <div class="thought-title">
-                                <i class="fa-regular fa-comment-dots"></i> 오늘의 사색 질문
+                                <i class="fa-regular fa-comment-dots"></i> <span data-i18n="thought-title-text">오늘의 사색 질문</span>
                             </div>
-                            <div class="thought-question">“우리는 자유롭다는 착각에 빠져 눈먼 노동을 하고 있는 것은 아닐까?”</div>
-                            <p class="thought-desc">스스로 주인이 되었다고 생각한 동물들이 밤낮으로 뼈 빠지게 일하며 의심조차 하지 못하는 현실은, 오늘날 복잡한 거대 구조 속을 살아가는 현대인들에게 서늘한 경종을 울립니다.</p>
+                            <div class="thought-question" data-i18n="book2-thought-q">“우리는 자유롭다는 착각에 빠져 눈먼 노동을 하고 있는 것은 아닐까?”</div>
+                            <p class="thought-desc" data-i18n="book2-thought-desc">스스로 주인이 되었다고 생각한 동물들이 밤낮으로 뼈 빠지게 일하며 의심조차 하지 못하는 현실은, 오늘날 복잡한 거대 구조 속을 살아가는 현대인들에게 서늘한 경종을 울립니다.</p>
                         </div>
                     </div>
                 </div>
@@ -1076,24 +1122,24 @@
                     <div class="book-visual">
                         <div class="book-3d">
                             <div class="book-cover book-gentleman">
-                                <span class="book-cover-tag">현대 고전</span>
-                                <h3 class="book-cover-title">모스크바의<br>신사</h3>
-                                <span class="book-cover-author">에이모 토울스</span>
+                                <span class="book-cover-tag" data-i18n="cover-tag-modern">현대 고전</span>
+                                <h3 class="book-cover-title" data-i18n="cover-title-gentleman">모스크바의<br>신사</h3>
+                                <span class="book-cover-author" data-i18n="cover-author-gentleman">에이모 토울스</span>
                             </div>
                         </div>
                     </div>
                     <div class="book-content">
-                        <span class="book-badge"># 품격있는철학 # 낭만주의 # 고난속의빛</span>
-                        <h3 class="book-main-title">환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다</h3>
-                        <p class="book-main-desc">
+                        <span class="book-badge" data-i18n="book3-badge"># 품격있는철학 # 낭만주의 # 고난속의빛</span>
+                        <h3 class="book-main-title" data-i18n="book3-main-title">환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다</h3>
+                        <p class="book-main-desc" data-i18n="book3-main-desc">
                             러시아 혁명 직후, 메트로폴 호텔 다락방에 평생 연금된 로스토프 백작의 눈부신 삶의 철학입니다. 급변하는 바깥 세상의 살벌한 피바람 속에서도, 그는 품위를 지키며 지성과 환대, 그리고 진실한 우정을 피워냅니다.
                         </p>
                         <div class="thought-point-box">
                             <div class="thought-title">
-                                <i class="fa-regular fa-comment-dots"></i> 오늘의 사색 질문
+                                <i class="fa-regular fa-comment-dots"></i> <span data-i18n="thought-title-text">오늘의 사색 질문</span>
                             </div>
-                            <div class="thought-question">“삶의 날씨를 우리가 통제할 수 없다면, 우리는 무엇을 조절할 수 있을까?”</div>
-                            <p class="thought-desc">"한 인간이 자신의 처지를 지배하지 않으면, 그 처지가 그 인간을 지배하게 된다"라는 백작의 대사처럼, 아무리 누추하고 제약된 공간일지라도 나만의 루틴과 위트를 지켜내는 영혼의 단단함을 가르쳐 줍니다.</p>
+                            <div class="thought-question" data-i18n="book3-thought-q">“삶의 날씨를 우리가 통제할 수 없다면, 우리는 무엇을 조절할 수 있을까?”</div>
+                            <p class="thought-desc" data-i18n="book3-thought-desc">"한 인간이 자신의 처지를 지배하지 않으면, 그 처지가 그 인간을 지배하게 된다"라는 백작의 대사처럼, 아무리 누추하고 제약된 공간일지라도 나만의 루틴과 위트를 지켜내는 영혼의 단단함을 가르쳐 줍니다.</p>
                         </div>
                     </div>
                 </div>
@@ -1106,9 +1152,9 @@
     <section class="action-section" id="quiz">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Find Your Question</span>
-                <h2 class="section-title">오늘 밤, 당신의 생각을 깨워줄<br>단 하나의 질문은?</h2>
-                <p class="section-desc">가벼운 취향 선택을 통해 지금 당신의 마음에 가장 가까운 키워드와 추천 소설을 알아보세요.</p>
+                <span class="section-tag" data-i18n="quiz-tag">Find Your Question</span>
+                <h2 class="section-title" data-i18n="quiz-title">오늘 밤, 당신의 생각을 깨워줄<br>단 하나의 질문은?</h2>
+                <p class="section-desc" data-i18n="quiz-desc">가벼운 취향 선택을 통해 지금 당신의 마음에 가장 가까운 키워드와 추천 소설을 알아보세요.</p>
             </div>
 
             <div class="quiz-container">
@@ -1116,21 +1162,21 @@
                 <div class="quiz-step active" id="step-1">
                     <div class="quiz-progress">
                         <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 33.3%;"></div></div>
-                        <span class="progress-text">질문 1 of 3</span>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 1 of 3</span>
                     </div>
-                    <h3 class="quiz-question-title">주말 아침, 창밖을 보며 문득 어떤 기분이 드시나요?</h3>
+                    <h3 class="quiz-question-title" data-i18n="q1-title">주말 아침, 창밖을 보며 문득 어떤 기분이 드시나요?</h3>
                     <div class="quiz-options">
                         <button class="quiz-option-btn" onclick="nextQuizStep(1, 'A')">
                             <span class="quiz-option-num">A</span>
-                            <span>오늘 하루는 일상의 한계를 뛰어넘어 아주 엉뚱하고 재미있는 상상을 해보고 싶다.</span>
+                            <span data-i18n="q1-optA">오늘 하루는 일상의 한계를 뛰어넘어 아주 엉뚱하고 재미있는 상상을 해보고 싶다.</span>
                         </button>
                         <button class="quiz-option-btn" onclick="nextQuizStep(1, 'B')">
                             <span class="quiz-option-num">B</span>
-                            <span>내가 익숙하게 살아온 사회의 이면이나 본질적인 현실에 대해 냉철하게 돌아보고 싶다.</span>
+                            <span data-i18n="q1-optB">내가 익숙하게 살아온 사회의 이면이나 본질적인 현실에 대해 냉철하게 돌아보고 싶다.</span>
                         </button>
                         <button class="quiz-option-btn" onclick="nextQuizStep(1, 'C')">
                             <span class="quiz-option-num">C</span>
-                            <span>시끄러운 소음에서 벗어나 조용한 찻잔의 향처럼 고요한 사색과 삶의 품위를 느끼고 싶다.</span>
+                            <span data-i18n="q1-optC">시끄러운 소음에서 벗어나 조용한 찻잔의 향처럼 고요한 사색과 삶의 품위를 느끼고 싶다.</span>
                         </button>
                     </div>
                 </div>
@@ -1139,21 +1185,21 @@
                 <div class="quiz-step" id="step-2">
                     <div class="quiz-progress">
                         <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 66.6%;"></div></div>
-                        <span class="progress-text">질문 2 of 3</span>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 2 of 3</span>
                     </div>
-                    <h3 class="quiz-question-title">마음에 가장 와닿는 사색의 단어는 무엇인가요?</h3>
+                    <h3 class="quiz-question-title" data-i18n="q2-title">마음에 가장 와닿는 사색의 단어는 무엇인가요?</h3>
                     <div class="quiz-options">
                         <button class="quiz-option-btn" onclick="nextQuizStep(2, 'A')">
                             <span class="quiz-option-num">A</span>
-                            <span>"만약에..." 라는 호기심이 자극하는 환상적인 경이로움</span>
+                            <span data-i18n="q2-optA">"만약에..." 라는 호기심이 자극하는 환상적인 경이로움</span>
                         </button>
                         <button class="quiz-option-btn" onclick="nextQuizStep(2, 'B')">
                             <span class="quiz-option-num">B</span>
-                            <span>"진짜 그럴까?" 하는 합리적 비판과 사회의 투명성</span>
+                            <span data-i18n="q2-optB">"진짜 그럴까?" 하는 합리적 비판과 사회의 투명성</span>
                         </button>
                         <button class="quiz-option-btn" onclick="nextQuizStep(2, 'C')">
                             <span class="quiz-option-num">C</span>
-                            <span>"그럼에도 불구하고" 나를 곧게 지키는 고고함과 낭만</span>
+                            <span data-i18n="q2-optC">"그럼에도 불구하고" 나를 곧게 지키는 고고함과 낭만</span>
                         </button>
                     </div>
                 </div>
@@ -1162,21 +1208,21 @@
                 <div class="quiz-step" id="step-3">
                     <div class="quiz-progress">
                         <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
-                        <span class="progress-text">질문 3 of 3</span>
+                        <span class="progress-text"><span data-i18n="q-progress-text">질문</span> 3 of 3</span>
                     </div>
-                    <h3 class="quiz-question-title">당신이 가장 머물고 싶은 공간의 분위기는?</h3>
+                    <h3 class="quiz-question-title" data-i18n="q3-title">당신이 가장 머물고 싶은 공간의 분위기는?</h3>
                     <div class="quiz-options">
                         <button class="quiz-option-btn" onclick="nextQuizStep(3, 'A')">
                             <span class="quiz-option-num">A</span>
-                            <span>공상이 가득한 비밀 아틀리에나 천문대</span>
+                            <span data-i18n="q3-optA">공상이 가득한 비밀 아틀리에나 천문대</span>
                         </button>
                         <button class="quiz-option-btn" onclick="nextQuizStep(3, 'B')">
                             <span class="quiz-option-num">B</span>
-                            <span>세상의 흐름을 읽는 오래된 조그만 신문사나 도서실</span>
+                            <span data-i18n="q3-optB">세상의 흐름을 읽는 오래된 조그만 신문사나 도서실</span>
                         </button>
                         <button class="quiz-option-btn" onclick="nextQuizStep(3, 'C')">
                             <span class="quiz-option-num">C</span>
-                            <span>감미로운 재즈 선율이 흐르는 호텔 로비 라운지</span>
+                            <span data-i18n="q3-optC">감미로운 재즈 선율이 흐르는 호텔 로비 라운지</span>
                         </button>
                     </div>
                 </div>
@@ -1184,7 +1230,7 @@
                 <!-- 결과 단계 -->
                 <div class="quiz-step" id="step-result">
                     <div class="result-container">
-                        <p class="result-title">나만을 위한 문학 첫 페이지 결과</p>
+                        <p class="result-title" data-i18n="res-title">나만을 위한 문학 첫 페이지 결과</p>
                         <h3 class="result-keyword" id="result-keyword-text">"상상력이 꿈틀거리는 몽상가"</h3>
                         <p class="result-description" id="result-desc-text">
                             당신은 기발하고 남들이 생각하지 않는 호기심에 강하게 매료되는 성향이 있습니다. 경직된 틀을 깨트릴 때 해방감을 느끼는 독서 비기너에게는 일상의 경계를 가뿐히 뛰어넘는 가볍고 통쾌한 질문이 필요합니다.
@@ -1201,7 +1247,7 @@
                             </div>
                         </div>
 
-                        <button class="btn-restart" onclick="restartQuiz()">질문 다시 고르기</button>
+                        <button class="btn-restart" id="btn-restart" onclick="restartQuiz()" data-i18n="res-btn-restart">질문 다시 고르기</button>
                     </div>
                 </div>
             </div>
@@ -1213,8 +1259,8 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <h3>나만의 문학 서재</h3>
-                    <p>
+                    <h3 data-i18n="logo">나만의 문학 서재</h3>
+                    <p data-i18n="footer-brand-p">
                         "상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재"에서 진정한 나를 마주하는 시간을 가져보세요.
                     </p>
                     <div class="footer-socials">
@@ -1224,23 +1270,23 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>도서 리스트</h4>
+                    <h4 data-i18n="footer-list-title">도서 리스트</h4>
                     <ul>
-                        <li><a href="#garden" onclick="switchGardenTab('tree')">베르나르 베르베르 《나무》</a></li>
-                        <li><a href="#garden" onclick="switchGardenTab('animal')">조지 오웰 《동물농장》</a></li>
-                        <li><a href="#garden" onclick="switchGardenTab('gentleman')">에이모 토울스 《모스크바의 신사》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('tree')" data-i18n="footer-book1">베르나르 베르베르 《나무》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('animal')" data-i18n="footer-book2">조지 오웰 《동물농장》</a></li>
+                        <li><a href="#garden" onclick="switchGardenTab('gentleman')" data-i18n="footer-book3">에이모 토울스 《모스크바의 신사》</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>프로그램 안내</h4>
+                    <h4 data-i18n="footer-prog-title">프로그램 안내</h4>
                     <ul>
-                        <li><a href="#about">북 살롱 스토리</a></li>
-                        <li><a href="#quiz">나의 독서 취향 테스트</a></li>
-                        <li><a href="#">개인 맞춤형 추천 구독</a></li>
+                        <li><a href="#about" data-i18n="footer-prog1">북 살롱 스토리</a></li>
+                        <li><a href="#quiz" data-i18n="footer-prog2">나의 독서 취향 테스트</a></li>
+                        <li><a href="#" data-i18n="footer-prog3">개인 맞춤형 추천 구독</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
+            <div class="footer-bottom" data-i18n="footer-copyright">
                 &copy; 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다.
             </div>
         </div>
@@ -1248,7 +1294,202 @@
 
     <!-- 자바스크립트 인터랙션 및 로직 -->
     <script>
-        // 1. 헤더 헤더 스크롤 반응 및 모바일 햄버거 토글
+        // 다국어 딕셔너리 리소스
+        const i18nData = {
+            ko: {
+                "logo": "나만의 문학 서재",
+                "nav-home": "홈",
+                "nav-about": "서재의 의미",
+                "nav-rooms": "세 개의 갈림길",
+                "nav-garden": "사색의 정원",
+                "nav-quiz": "나만의 첫 페이지",
+                "hero-subtitle": "Boutique Literary Archive",
+                "hero-title": "상상과 풍자, 그리고 품격으로 채워진<br>나만의 문학 서재",
+                "hero-description": "어려운 비평이나 따분한 요약을 넘어서서, 오롯이 한 문장의 질문이 마음에 던지는 파장을 따라가 보세요. 가볍고 흥미로운 사색에서 당신의 진짜 문학적 취향이 시작됩니다.",
+                "hero-scroll": "사색 여행 시작하기",
+                "about-tag": "About the Salon",
+                "about-title": "책을 덮은 뒤 비로소 시작되는<br>진짜 독서의 시간",
+                "about-desc": "우리는 정답을 주는 책보다, 가슴 설레는 '질문'을 남기는 소설을 좋아합니다. 복잡하고 지루한 일상에서 벗어나, 당신의 호기심과 상상을 일깨울 사색의 공간으로 당신을 초대합니다.",
+                "rooms-tag": "Three Paths",
+                "rooms-title": "당신의 영혼이 끌리는<br>세 개의 갈림길",
+                "rooms-desc": "지적 갈증을 자극하는 세 가지 정체성 중에서 지금 당신의 호기심을 이끄는 문을 두드려보세요.",
+                "room1-info": "상상력의 방 : 《나무》",
+                "room1-title": "기발한 상상과 뒤집힌 우화",
+                "room1-quote": "\"인간의 상식과 경계를 허무는 꼬마 신들의 세상, 그리고 우리 인생의 또 다른 이면을 관찰하다.\"",
+                "room2-info": "풍자의 방 : 《동물농장》",
+                "room2-title": "이면을 꿰뚫는 날카로운 풍자",
+                "room2-quote": "\"동물들의 반란 뒤에 감춰진 무서운 진실. 우리는 과연 누구를 위해 일하고, 얼마나 자유로운가?\"",
+                "room3-info": "품격의 방 : 《모스크바의 신사》",
+                "room3-title": "어두운 날 피어나는 삶의 품위",
+                "room3-quote": "\"호텔이라는 감옥 안에서 낭만과 지혜로 자신만의 제국을 일구어낸 한 지식인의 위엄.\"",
+                "room-btn-text": "사색의 정원으로 입장",
+                "garden-tag": "Garden of Contemplation",
+                "garden-title": "사색의 정원에 머물다",
+                "garden-desc": "이야기가 속삭이는 목소리에 귀를 기울이며, 각 도서의 깊은 영감과 사색 포인트를 마주해보세요.",
+                "tab-tree": "상상력의 방 (나무)",
+                "tab-animal": "풍자의 방 (동물농장)",
+                "tab-gentleman": "품격의 방 (모스크바의 신사)",
+                "cover-tag-bestseller": "베스트셀러",
+                "cover-tag-classic": "세기의 명작",
+                "cover-tag-modern": "현대 고전",
+                "cover-title-tree": "나무",
+                "cover-author-tree": "베르나르 베르베르",
+                "cover-title-animal": "동물농장",
+                "cover-author-animal": "조지 오웰",
+                "cover-title-gentleman": "모스크바의<br>신사",
+                "cover-author-gentleman": "에이모 토울스",
+                "book1-badge": "# 기발함 # 경계의 파괴 # 유쾌한성찰",
+                "book1-main-title": "상상을 뛰어넘는 질문으로<br>일상의 익숙한 안대를 벗기다",
+                "book1-main-desc": "베르베르 특유의 천재적인 상상력이 극대화된 우화집입니다. 내일 아침 갑자기 수명이 숫자로 눈앞에 표시된다면, 혹은 거인들의 서재에 놓인 인간들의 상자가 지구라면? 당연한 세계를 깨고 나오는 지적 즐거움을 안겨줍니다.",
+                "thought-title-text": "오늘의 사색 질문",
+                "book1-thought-q": "“만약 신들의 세계에 우리가 배우는 ‘인간 육성 시뮬레이션’이 있다면?”",
+                "book1-thought-desc": "우리의 시련과 극적인 삶이 사실은 초보 신의 서툰 조작 실수였다는 유쾌하고도 기묘한 설정은, 되레 오늘을 견디는 우리에게 위로와 새로운 시선을 선물합니다.",
+                "book2-badge": "# 날카로운풍자 # 현실직시 # 자유의본질",
+                "book2-main-title": "모든 동물은 평등하다,<br>하지만 어떤 동물은 더 평등하다",
+                "book2-main-desc": "농장주의 폭정에 맞서 혁명을 일으킨 동물들의 우화입니다. 그러나 권력을 쥔 돼지들이 점차 부패하고 감시 체제를 공고히 하는 과정을 통해, 인류 역사 속 독재와 권력의 오만이 지닌 위선을 날카롭게 도려냅니다.",
+                "book2-thought-q": "“우리는 자유롭다는 착각에 빠져 눈먼 노동을 하고 있는 것은 아닐까?”",
+                "book2-thought-desc": "스스로 주인이 되었다고 생각한 동물들이 밤낮으로 뼈 빠지게 일하며 의심조차 하지 못하는 현실은, 오늘날 복잡한 거대 구조 속을 살아가는 현대인들에게 서늘한 경종을 울립니다.",
+                "book3-badge": "# 품격있는철학 # 낭만주의 # 고난속의빛",
+                "book3-main-title": "환경이 나를 가둘 때,<br>진짜 영혼의 고고함이 시작된다",
+                "book3-main-desc": "러시아 혁명 직후, 메트로폴 호텔 다락방에 평생 연금된 로스토프 백작의 눈부신 삶의 철학입니다. 급변하는 바깥 세상의 살벌한 피바람 속에서도, 그는 품위를 지키며 지성과 환대, 그리고 진실한 우정을 피워냅니다.",
+                "book3-thought-q": "“삶의 날씨를 우리가 통제할 수 없다면, 우리는 무엇을 조절할 수 있을까?”",
+                "book3-thought-desc": "\"한 인간이 자신의 처지를 지배하지 않으면, 그 처지가 그 인간을 지배하게 된다\"라는 백작의 대사처럼, 아무리 누추하고 제약된 공간일지라도 나만의 루틴과 위트를 지켜내는 영혼의 단단함을 가르쳐 줍니다.",
+                "quiz-tag": "Find Your Question",
+                "quiz-title": "오늘 밤, 당신의 생각을 깨워줄<br>단 하나의 질문은?",
+                "quiz-desc": "가벼운 취향 선택을 통해 지금 당신의 마음에 가장 가까운 키워드와 추천 소설을 알아보세요.",
+                "q-progress-text": "질문",
+                "q1-title": "주말 아침, 창밖을 보며 문득 어떤 기분이 드시나요?",
+                "q1-optA": "오늘 하루는 일상의 한계를 뛰어넘어 아주 엉뚱하고 재미있는 상상을 해보고 싶다.",
+                "q1-optB": "내가 익숙하게 살아온 사회의 이면이나 본질적인 현실에 대해 냉철하게 돌아보고 싶다.",
+                "q1-optC": "시끄러운 소음에서 벗어나 조용한 찻잔의 향처럼 고요한 사색과 삶의 품위를 느끼고 싶다.",
+                "q2-title": "마음에 가장 와닿는 사색의 단어는 무엇인가요?",
+                "q2-optA": "\"만약에...\" 라는 호기심이 자극하는 환상적인 경이로움",
+                "q2-optB": "\"진짜 그럴까?\" 하는 합리적 비판과 사회의 투명성",
+                "q2-optC": "\"그럼에도 불구하고\" 나를 곧게 지키는 고고함과 낭만",
+                "q3-title": "당신이 가장 머물고 싶은 공간의 분위기는?",
+                "q3-optA": "공상이 가득한 비밀 아틀리에나 천문대",
+                "q3-optB": "세상의 흐름을 읽는 오래된 조그만 신문사나 도서실",
+                "q3-optC": "감미로운 재즈 선율이 흐르는 호텔 로비 라운지",
+                "res-title": "나만을 위한 문학 첫 페이지 결과",
+                "res-btn-restart": "질문 다시 고르기",
+                "footer-brand-p": "\"상상과 풍자, 그리고 품격으로 채워진 나만의 문학 서재\"에서 진정한 나를 마주하는 시간을 가져보세요.",
+                "footer-list-title": "도서 리스트",
+                "footer-book1": "베르나르 베르베르 《나무》",
+                "footer-book2": "조지 오웰 《동물농장》",
+                "footer-book3": "에이모 토울스 《모스크바의 신사》",
+                "footer-prog-title": "프로그램 안내",
+                "footer-prog1": "북 살롱 스토리",
+                "footer-prog2": "나의 독서 취향 테스트",
+                "footer-prog3": "개인 맞춤형 추천 구독",
+                "footer-copyright": "© 2026 나만의 문학 서재. All rights reserved. 본 페이지는 독창적인 문학적 사색을 위해 구성된 감성 갤러리입니다."
+            },
+            en: {
+                "logo": "My Literary Study",
+                "nav-home": "Home",
+                "nav-about": "The Archive",
+                "nav-rooms": "Three Paths",
+                "nav-garden": "Garden of Solitude",
+                "nav-quiz": "My First Page",
+                "hero-subtitle": "Boutique Literary Archive",
+                "hero-title": "My Own Literary Study<br>Filled with Imagination, Satire, and Dignity",
+                "hero-description": "Go beyond heavy literary criticism or dull plot summaries, and follow the waves of simple yet provocative questions. Your genuine literary taste begins with simple, immersive thoughts.",
+                "hero-scroll": "Begin the Journey of Contemplation",
+                "about-tag": "About the Salon",
+                "about-title": "The True Reading Experience<br>Begins After Closing the Book",
+                "about-desc": "We love books that leave us with heart-stirring 'questions' rather than rigid answers. Escape the mundane routine and step into an intimate room designed to awaken your curiosity and imagination.",
+                "rooms-tag": "Three Paths",
+                "rooms-title": "Three Paths Calling<br>Unto Your Soul",
+                "rooms-desc": "Knock on the door of the path that whispers to your intellectual curiosity today.",
+                "room1-info": "Room of Imagination: 《The Tree》",
+                "room1-title": "Brilliant Fantasies and Inverted Fables",
+                "room1-quote": "\"Observe the whimsical world of apprentice gods breaking through the boundaries of human common sense.\"",
+                "room2-info": "Room of Satire: 《Animal Farm》",
+                "room2-title": "Sharp Satire Piercing Below the Surface",
+                "room2-quote": "\"The terrifying truth hidden behind the animals' rebellion. Who are we truly working for, and are we truly free?\"",
+                "room3-info": "Room of Dignity: 《A Gentleman in Moscow》",
+                "room3-title": "Dignity Blown in the Darkest of Times",
+                "room3-quote": "\"The majestic spirit of a gentleman who built his own empire with romance and wisdom inside a hotel prison.\"",
+                "room-btn-text": "Enter the Garden of Contemplation",
+                "garden-tag": "Garden of Contemplation",
+                "garden-title": "Linger in the Garden of Thoughts",
+                "garden-desc": "Listen closely to the whispers of our selected books, and encounter their profound inspirations and philosophical queries.",
+                "tab-tree": "Imagination (The Tree)",
+                "tab-animal": "Satire (Animal Farm)",
+                "tab-gentleman": "Dignity (A Gentleman in Moscow)",
+                "cover-tag-bestseller": "Bestseller",
+                "cover-tag-classic": "Masterpiece",
+                "cover-tag-modern": "Modern Classic",
+                "cover-title-tree": "The Tree",
+                "cover-author-tree": "Bernard Werber",
+                "cover-title-animal": "Animal<br>Farm",
+                "cover-author-animal": "George Orwell",
+                "cover-title-gentleman": "A Gentleman<br>in Moscow",
+                "cover-author-gentleman": "Amor Towles",
+                "book1-badge": "# Whimsicality # BreakingBoundaries # JoyfulContemplation",
+                "book1-main-title": "Shedding the Blindfold of Habits<br>with Questions Beyond Imagination",
+                "book1-main-desc": "A brilliant collection of short stories showcasing Werber's unparalleled imagination. What if your lifespan was constantly shown as a number over your eyes? What if the Earth was just an experimental box inside a giant's library?",
+                "thought-title-text": "Today's Contemplative Question",
+                "book1-thought-q": "“What if there's a 'Human Breeding Simulator' played by apprentice gods?”",
+                "book1-thought-desc": "The witty setup that our major struggles are just a slip of the hand by an amateur god offers an unexpected sense of comfort and a new lens to view our lives.",
+                "book2-badge": "# SharpSatire # RealityCheck # EssenceOfFreedom",
+                "book2-main-title": "All animals are equal,<br>but some animals are more equal than others",
+                "book2-main-desc": "A world-renowned political fable following the animals' rebellion against their oppressive master. As the elite pigs gradually corrupt and tighten their grip, Orwell dissects the grim hypocrisy of absolute power.",
+                "book2-thought-q": "“Are we performing blind labor while living under the illusion of freedom?”",
+                "book2-thought-desc": "The sight of animals toiling day and night, believing they are working for themselves, tolls a silent bell to modern citizens living inside complex structural systems.",
+                "book3-badge": "# ElegantPhilosophy # Romanticism # LightInDarkness",
+                "book3-main-title": "When Circumstances Lock Me Up,<br>My True Nobility of Soul Begins",
+                "book3-main-desc": "A heartwarming philosophy of Count Rostov, who is sentenced to lifetime house arrest inside the attic of Hotel Metropol. Despite the violent changes outside, he maintains his grace, wit, and romantic ideals.",
+                "book3-thought-q": "“If we cannot control the weather of life, what is it that we can truly govern?”",
+                "book3-thought-desc": "\"If a man does not master his circumstances then he is bound to be mastered by them.\" Like his timeless quote, this masterpiece teaches us how to preserve our inner sanctuary under any constraints.",
+                "quiz-tag": "Find Your Question",
+                "quiz-title": "What Single Question<br>Will Awaken Your Mind Tonight?",
+                "quiz-desc": "Take this brief taste curation test to find the book and philosophical question that matches your inner state.",
+                "q-progress-text": "Question",
+                "q1-title": "Looking out the window on a weekend morning, what do you feel?",
+                "q1-optA": "I want to step out of boundaries and indulge in bizarre, highly imaginative thoughts.",
+                "q1-optB": "I want to reflect deeply and critically on the realities and structures of our society.",
+                "q1-optC": "I want to seek quiet solitude and romantic dignity, away from the clamoring noise.",
+                "q2-title": "Which word speaks most strongly to your current state of mind?",
+                "q2-optA": "The wonderful mystery sparked by \"What if...\"",
+                "q2-optB": "The intellectual clarity of questioning \"Is it really true?\"",
+                "q2-optC": "The unyielding elegance of believing \"In spite of everything\"",
+                "q3-title": "Where would you feel most comfortable spending your time?",
+                "q3-optA": "A secret whimsical atelier or an old astronomical observatory",
+                "q3-optB": "A quiet library or an archive of a historical newspaper",
+                "q3-optC": "A cozy hotel lobby lounge filled with soft jazz melodies",
+                "res-title": "Your Custom Literary Recommendation",
+                "res-btn-restart": "Retake Curation",
+                "footer-brand-p": "Rediscover your true self in \"My Own Literary Study,\" a delicate space filled with imagination, satire, and classic dignity.",
+                "footer-list-title": "Curated Books",
+                "footer-book1": "Bernard Werber 《The Tree》",
+                "footer-book2": "George Orwell 《Animal Farm》",
+                "footer-book3": "Amor Towles 《A Gentleman in Moscow》",
+                "footer-prog-title": "Features",
+                "footer-prog1": "Salon Story",
+                "footer-prog2": "Curation Quiz",
+                "footer-prog3": "Custom Subscription",
+                "footer-copyright": "© 2026 My Literary Study. All rights reserved. Designed for intellectual tranquility."
+            }
+        };
+
+        // 히어로 섹션 질문 롤링용 다국어 리스트
+        const rollingQuestionsData = {
+            ko: [
+                "“만약 신이 세상을 만든 연습생이라면?”",
+                "“우리는 정말로 진정한 자유를 누리고 있는가?”",
+                "“모든 것을 빼앗긴 극한의 상황에서 품격을 지킬 수 있을까?”"
+            ],
+            en: [
+                "“What if the creator of our universe was just a clumsy apprentice?”",
+                "“Are we truly living under the sweet illusion of freedom?”",
+                "“How do we preserve our grace when stripped of everything else?”"
+            ]
+        };
+
+        // 현재 선택된 언어 상태 ('ko' 또는 'en')
+        let currentLang = 'ko';
+
+        // 1. 헤더 스크롤 반응 및 모바일 햄버거 토글
         const header = document.getElementById('header');
         const menuToggle = document.getElementById('menu-toggle');
         const navLinks = document.getElementById('nav-links');
@@ -1299,15 +1540,33 @@
             });
         });
 
-        // 2. 도입부 기묘한 질문 흐르는 롤링 루프 (3초 단위 회전)
+        // 2. 도입부 기묘한 질문 흐르는 롤링 루프 설계
         let questionIndex = 0;
         const track = document.getElementById('question-track');
-        const itemCount = 3;
+        let intervalId = null;
 
-        setInterval(() => {
-            questionIndex = (questionIndex + 1) % itemCount;
-            track.style.transform = `translateY(-${questionIndex * 80}px)`;
-        }, 4000);
+        function initRollingQuestions() {
+            // 기존 인터벌이 있으면 삭제
+            if (intervalId) clearInterval(intervalId);
+            
+            track.innerHTML = '';
+            const questions = rollingQuestionsData[currentLang];
+            
+            questions.forEach(q => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'question-item';
+                itemDiv.textContent = q;
+                track.appendChild(itemDiv);
+            });
+
+            questionIndex = 0;
+            track.style.transform = `translateY(0px)`;
+
+            intervalId = setInterval(() => {
+                questionIndex = (questionIndex + 1) % questions.length;
+                track.style.transform = `translateY(-${questionIndex * 80}px)`;
+            }, 4000);
+        }
 
         // 3. 심화: 사색의 정원 탭 전환 시스템
         function switchGardenTab(tabName) {
@@ -1328,7 +1587,7 @@
             });
         }
 
-        // 4. 결말: 취향 테스트 (MBTI 스타일 간이 로직)
+        // 4. 결말: 취향 테스트 (다국어 결과 적용)
         const userAnswers = [];
         
         function nextQuizStep(currentStep, answer) {
@@ -1363,24 +1622,46 @@
             // 카드 리셋 후 테마 추가
             bookCover.className = 'result-book-mini-cover';
 
-            if (dominantType === 'A') {
-                keywordText.textContent = '"상상력의 날개를 펼친 몽상가"';
-                descText.textContent = '당신은 상투적이고 일상적인 질문에 따분함을 느끼고 기상천외한 우주와 환상에 귀를 기울일 때 눈이 반짝이는 예술가적 독서가입니다. 엉뚱하고 경이로운 지적 여행이 당신의 마음을 두드립니다.';
-                bookCover.classList.add('book-tree');
-                bookTitle.textContent = '《나무》 - 베르나르 베르베르';
-                bookDesc.textContent = '"만약 신이 세상을 관찰하는 연습생이라면?"과 같은 기상천외한 세상을 들여다보며 자유로운 생각의 전율을 만나보세요.';
-            } else if (dominantType === 'B') {
-                keywordText.textContent = '"진실을 탐구하는 날카로운 조율사"';
-                descText.textContent = '당신은 단편적인 소설적 허구보다도 그것이 감추고 있는 날카로운 철학이나 역사적 통찰, 현실 사회의 구조적 풍자에 깊이 공감하는 현실주의적 탐구형 독서가입니다.';
-                bookCover.classList.add('book-animal');
-                bookTitle.textContent = '《동물농장》 - 조지 오웰';
-                bookDesc.textContent = '우화의 거울을 통해 우리 현실의 시스템과 변질된 권력을 곱씹어 보며, 잃어버렸던 진짜 삶의 자유에 대해 차분히 답해 보세요.';
-            } else {
-                keywordText.textContent = '"삶의 미학을 소유한 낭만주의자"';
-                descText.textContent = '당신은 아무리 어두운 역경이 찾아와도 자신만의 향기와 음악, 고상한 품위로 공간의 기류를 바꾸는 사색 깊은 낭만형 신사입니다. 깊은 감동과 철학이 어우러진 잔잔한 고전을 원합니다.';
-                bookCover.classList.add('book-gentleman');
-                bookTitle.textContent = '《모스크바의 신사》 - 에이모 토울스';
-                bookDesc.textContent = '갇혀 있는 일상일지라도 당신의 품위를 지켜줄 아름다운 신사의 여정을 동행하며 당신의 삶에도 따스한 조명을 켜 보시길 권장합니다.';
+            if (currentLang === 'ko') {
+                if (dominantType === 'A') {
+                    keywordText.textContent = '"상상력의 날개를 펼친 몽상가"';
+                    descText.textContent = '당신은 상투적이고 일상적인 질문에 따분함을 느끼고 기상천외한 우주와 환상에 귀를 기울일 때 눈이 반짝이는 예술가적 독서가입니다. 엉뚱하고 경이로운 지적 여행이 당신의 마음을 두드립니다.';
+                    bookCover.classList.add('book-tree');
+                    bookTitle.textContent = '《나무》 - 베르나르 베르베르';
+                    bookDesc.textContent = '"만약 신이 세상을 관찰하는 연습생이라면?"과 같은 기상천외한 세상을 들여다보며 자유로운 생각의 전율을 만나보세요.';
+                } else if (dominantType === 'B') {
+                    keywordText.textContent = '"진실을 탐구하는 날카로운 조율사"';
+                    descText.textContent = '당신은 단편적인 소설적 허구보다도 그것이 감추고 있는 날카로운 철학이나 역사적 통찰, 현실 사회의 구조적 풍자에 깊이 공감하는 현실주의적 탐구형 독서가입니다.';
+                    bookCover.classList.add('book-animal');
+                    bookTitle.textContent = '《동물농장》 - 조지 오웰';
+                    bookDesc.textContent = '우화의 거울을 통해 우리 현실의 시스템과 변질된 권력을 곱씹어 보며, 잃어버렸던 진짜 삶의 자유에 대해 차분히 답해 보세요.';
+                } else {
+                    keywordText.textContent = '"삶의 미학을 소유한 낭만주의자"';
+                    descText.textContent = '당신은 아무리 어두운 역경이 찾아와도 자신만의 향기와 음악, 고상한 품위로 공간의 기류를 바꾸는 사색 깊은 낭만형 신사입니다. 깊은 감동과 철학이 어우러진 잔잔한 고전을 원합니다.';
+                    bookCover.classList.add('book-gentleman');
+                    bookTitle.textContent = '《모스크바의 신사》 - 에이모 토울스';
+                    bookDesc.textContent = '갇혀 있는 일상일지라도 당신의 품위를 지켜줄 아름다운 신사의 여정을 동행하며 당신의 삶에도 따스한 조명을 켜 보시길 권장합니다.';
+                }
+            } else { // 영문 결과 출력
+                if (dominantType === 'A') {
+                    keywordText.textContent = '"A Dreamer with Boundless Imagination"';
+                    descText.textContent = 'You feel suffocated by ordinary routines and ignite your passion when meeting whimsical universes. You need breathtaking questions that lightly dismantle daily constraints.';
+                    bookCover.classList.add('book-tree');
+                    bookTitle.textContent = '《The Tree》 - Bernard Werber';
+                    bookDesc.textContent = 'Embark on a magnificent thought experiment of apprentice gods to discover your mind\'s next horizon.';
+                } else if (dominantType === 'B') {
+                    keywordText.textContent = '"A Sharp Seeker of Truth & Integrity"';
+                    descText.textContent = 'You appreciate deep political satire and structural ironies far more than simple romances. You possess a keen eye that peers into society’s underlying currents.';
+                    bookCover.classList.add('book-animal');
+                    bookTitle.textContent = '《Animal Farm》 - George Orwell';
+                    bookDesc.textContent = 'Gaze into the mirror of Orwell\'s masterfully written fable and reflect on the absolute meaning of human freedom.';
+                } else {
+                    keywordText.textContent = '"A Romantic Guard of Grace & Aesthetics"';
+                    descText.textContent = 'No matter how devastating the storm is outside, you are a deep romantic who brightens up rooms with music, fragrances, and majestic gentility. You search for timeless classics.';
+                    bookCover.classList.add('book-gentleman');
+                    bookTitle.textContent = '《A Gentleman in Moscow》 - Amor Towles';
+                    bookDesc.textContent = 'Walk beside Count Rostov as he builds an exquisite universe of his own inside a restrictive room.';
+                }
             }
 
             document.getElementById('step-result').classList.add('active');
@@ -1391,6 +1672,46 @@
             document.getElementById('step-result').classList.remove('active');
             document.getElementById('step-1').classList.add('active');
         }
+
+        // 5. 다국어 업데이트 함수
+        function updatePageLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.setAttribute('lang', lang);
+
+            // 일반 번역 요소 업데이트
+            const elementsToTranslate = document.querySelectorAll('[data-i18n]');
+            elementsToTranslate.forEach(el => {
+                const translationKey = el.getAttribute('data-i18n');
+                if (i18nData[lang][translationKey]) {
+                    el.innerHTML = i18nData[lang][translationKey];
+                }
+            });
+
+            // 롤링 리스트 리셋 및 초기화
+            initRollingQuestions();
+
+            // 만약 결과창이 활성화된 상태라면 결과도 그에 맞게 갱신
+            const resultPanel = document.getElementById('step-result');
+            if (resultPanel.classList.contains('active')) {
+                showQuizResult();
+            }
+
+            // 버튼 텍스트 변경
+            const langBtnText = document.getElementById('lang-text');
+            langBtnText.textContent = lang === 'ko' ? 'EN' : 'KO';
+        }
+
+        // 6. 다국어 버튼 이벤트 설정
+        const langSwitchBtn = document.getElementById('lang-switch-btn');
+        langSwitchBtn.addEventListener('click', () => {
+            const nextLang = currentLang === 'ko' ? 'en' : 'ko';
+            updatePageLanguage(nextLang);
+        });
+
+        // 웹사이트 초기 로드 시 한글 버전으로 첫 로딩 실행
+        window.addEventListener('DOMContentLoaded', () => {
+            updatePageLanguage('ko');
+        });
     </script>
 </body>
 </html>
